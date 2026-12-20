@@ -62,7 +62,7 @@ ul.quotes{list-style:none;padding:0;margin:0;display:grid;gap:6px}
 <section class="card" aria-labelledby="review-h" id="review" aria-busy="false">
 <h2 id="review-h" tabindex="-1">Review</h2>
 <div id="live" class="sr" role="status" aria-live="polite"></div>
-<div class="toprow"><span id="status" class="badge"></span><span id="src" class="src"></span><span id="loading" hidden>Checking with AI…</span></div>
+<div class="toprow"><span id="status" class="badge"></span><span id="method" class="src">Local analysis</span> <button id="ai" type="button">Analyze with AI</button> <span id="loading" hidden>AI processing…</span></div>
 <div id="notice" hidden></div><div id="error" role="alert" hidden></div>
 
 <h3 id="act-h">Recommended action</h3>
@@ -138,11 +138,33 @@ function fillList(el,items,emptyText,make){
  for(const it of items)el.append(make(it))
 }
 function setBusy(on){
+ busy=on
  $('review').setAttribute('aria-busy',String(on))
  $('loading').hidden=!on
- if(on)say('Checking with AI…')
+ if(on)say('AI processing…')
+ updateUi()
 }
-function showNotice(t){$('notice').hidden=!t;$('notice').textContent=t||''}
+let busy=false,showingAi=false,override='',statusInfo={ai:'pending',model:'',prompt_version:''}
+const cache=new Map()
+const REASONS={'no-key':'AI unavailable: no API key is set on the server. Showing local analysis.','budget':'Budget unavailable: the AI budget is used up. Showing local analysis.','ledger-invalid':'AI unavailable: the usage ledger is invalid. Showing local analysis.','unavailable':'AI unavailable. Showing local analysis.'}
+const cacheKey=()=>JSON.stringify([$('email').value,statusInfo.model,statusInfo.prompt_version])
+function aiKind(){const a=statusInfo.ai;return a==='enabled'||a==='pending'?'':a==='budget'?'budget':'unavailable'}
+function baseNotice(){const a=statusInfo.ai;return a==='enabled'||a==='pending'?'':(REASONS[a]||REASONS.unavailable)}
+function showNotice(t){override=t||'';const v=override||baseNotice();$('notice').hidden=!v;$('notice').textContent=v}
+function updateUi(){
+ const k=aiKind()
+ $('method').textContent=busy?'AI processing…':showingAi?'AI analysis':k==='budget'?'Budget unavailable':k?'AI unavailable':'Local analysis'
+ $('ai').disabled=busy||!!k||statusInfo.ai==='pending'||!$('email').value.trim()
+}
+async function loadStatus(){
+ try{
+  const res=await fetch('/api/status')
+  if(!res.ok)throw new Error('http')
+  const d=await res.json()
+  statusInfo={ai:str(d&&d.ai)||'unavailable',model:str(d&&d.model),prompt_version:str(d&&d.prompt_version)}
+ }catch{statusInfo={ai:'unavailable',model:'',prompt_version:''}}
+ showNotice(override);refresh()
+}
 function showError(t){$('error').hidden=!t;$('error').textContent=t||''}
 
 function render(r,{keepDraft}={}){
@@ -152,7 +174,6 @@ function render(r,{keepDraft}={}){
  const b=$('status')
  b.textContent=str(r.status)||'Needs context'
  b.className='badge cat-'+category.replace(/[^a-z-]/g,'')
- $('src').textContent=r.source==='model'?'Source: AI (validated)':'Source: Rules'
  $('action').textContent=str(r.action)||(body.trim()?'Review the email and the terms below before replying.':'Paste or select an email to review.')
  const fields=r&&typeof r.fields==='object'&&r.fields?r.fields:{}
  const ev=arr(r.evidence)
@@ -188,43 +209,44 @@ function render(r,{keepDraft}={}){
 
 function renderLocal(opts){render(safeAnalyze($('email').value),opts)}
 
-function requestModel(){
- clearTimeout(timer)
- if(ctl)ctl.abort()
+function refresh(opts){
+ const hit=cache.get(cacheKey())
+ if(hit){showingAi=true;render(hit,{keepDraft:true})}
+ else{showingAi=false;renderLocal(opts)}
+ updateUi()
+}
+async function requestModel(){
  const body=$('email').value
- if(!body.trim()){setBusy(false);return}
+ if(busy||!body.trim()||aiKind()||statusInfo.ai!=='enabled')return
+ const key=cacheKey()
+ if(cache.has(key)){refresh({keepDraft:true});return}
  const mine=++seq
- timer=setTimeout(async()=>{
-  ctl=new AbortController()
-  setBusy(true);showError('');showNotice('')
-  try{
-   const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body}),signal:ctl.signal})
-   if(mine!==seq)return
-   if(res.status===404||res.status===501){showNotice('AI unavailable — showing rule-based analysis');return}
-   if(!res.ok){showError('Analysis request failed (HTTP '+res.status+'). Showing rule-based analysis.');return}
-   const data=await res.json()
-   if(mine!==seq||$('email').value!==body)return
-   if(data&&data.source==='model'){render(data,{keepDraft:true});say('AI analysis shown')}
-   else showNotice('AI unavailable — showing rule-based analysis')
-   if(data&&data.warning&&data.source!=='model')showNotice('AI unavailable — showing rule-based analysis')
-  }catch(err){
-   if(err&&err.name==='AbortError')return
-   if(mine===seq)showError('Could not reach the analysis service. Showing rule-based analysis.')
-  }finally{
-   if(mine===seq)setBusy(false)
+ setBusy(true);showError('');showNotice('')
+ try{
+  const res=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({body})})
+  if(!res.ok){if(mine===seq&&$('email').value===body)showError('Analysis request failed (HTTP '+res.status+'). Showing local analysis.');return}
+  const data=await res.json()
+  if(mine!==seq||$('email').value!==body)return
+  if(data&&data.source==='model'&&data.ai_status!=='budget'){
+   cache.set(key,data);showingAi=true;render(data,{keepDraft:true});say('AI analysis shown')
+  }else{
+   const st=str(data&&data.ai_status)
+   statusInfo={...statusInfo,ai:st==='budget'?'budget':(st&&st!=='ok'?st:'unavailable')}
+   showNotice(str(data&&data.warning)||'')
   }
- },600)
+ }catch{
+  if(mine===seq)showError('Could not reach the analysis service. Showing local analysis.')
+ }finally{setBusy(false)}
 }
 
 function select(ex,btn,fromUser){
  for(const b of $('inbox').children)b.setAttribute('aria-pressed',String(b===btn))
- current=ex
+ current=ex;seq++
  $('email').value=ex.body
  $('hint').dataset.keep='';$('hint').textContent=''
  showNotice('');showError('')
- renderLocal({keepDraft:true})
+ refresh({keepDraft:true})
  if(ex.userDraft!==null)$('hint').textContent='Showing your edited draft for this email.'
- requestModel()
  if(fromUser&&matchMedia('(max-width:700px)').matches){
   $('review').scrollIntoView({behavior:'smooth',block:'start'})
   $('review-h').focus({preventScroll:true})
@@ -243,11 +265,12 @@ $('email').addEventListener('input',()=>{
  const replaced=current.userDraft!==null
  current.userDraft=null
  $('hint').dataset.keep=replaced?'1':''
- renderLocal()
+ seq++
+ refresh()
  $('hint').textContent=replaced?'Email changed: your draft edits were replaced with a new draft.':''
  if(!replaced)$('hint').dataset.keep=''
- requestModel()
 })
+$('ai').onclick=requestModel
 $('draft').addEventListener('input',()=>{
  current.userDraft=$('draft').value
  $('copy').disabled=!$('draft').value
@@ -258,6 +281,7 @@ $('copy').onclick=async()=>{
  catch{$('draft').focus();$('draft').select();$('hint').textContent='Press Ctrl+C to copy · '+NOTHING_SENT}
 }
 select(examples[0],$('inbox').firstElementChild,false)
+loadStatus()
 </script>
 </body>
 </html>
