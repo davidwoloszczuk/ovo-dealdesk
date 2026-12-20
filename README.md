@@ -26,6 +26,12 @@ Track 1 prototype. The rules give an instant, offline result. If `ANTHROPIC_API_
   warning?: string }           // set when the model path failed and rules were used
 ```
 
+Contract v1.1 additions, all optional and backward compatible:
+- `analysis.js` exports `PROMPT_VERSION`, a string that changes whenever the prompt or the validator changes.
+- `POST /api/analyze` results may carry `ai_status: 'ok'|'no-key'|'budget'|'ledger-invalid'|'unavailable'`, plus `model` and `prompt_version` when the model answered.
+- `GET /api/status` returns `{ai, model, prompt_version}`. `ai` is one of `'enabled'|'no-key'|'budget'|'ledger-invalid'|'unavailable'`. It never returns the key or the email text.
+- The browser calls the model only when you press **Analyze with AI**. Typing runs only the local rules. Results are cached in memory only, keyed by email text, model and prompt version.
+
 Model path: `analysis.js` also exports `buildPrompt(body)` returning `{system, user}` and `validateModelResult(raw, body)` returning a contract object with `source:'model'`, or `null` when the model output is unusable. Quotes the email doesn't contain are dropped. `server.mjs` exposes `POST /api/analyze` with JSON `{body}`. It calls the model only when `ANTHROPIC_API_KEY` is set on the server, and otherwise returns `analyze(body)` plus a `warning`. Email text is data only. No mail is ever sent.
 
 ## Integration readiness (official starter kit not yet received)

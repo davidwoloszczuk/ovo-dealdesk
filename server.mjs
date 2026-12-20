@@ -5,58 +5,104 @@ import * as A from './analysis.js'
 try { process.loadEnvFile(new URL('.env', import.meta.url)) } catch {} // git-ignored; never sent to the browser
 const MAX_BODY = 20000
 const MAX_TOKENS = 1500
+// Tokens the API adds around system/messages (role markers, framing). Deliberately generous.
+const REQUEST_OVERHEAD_TOKENS = 200
 // USD per million tokens [input, output]. A model missing here is refused because its cost can't be bounded.
 export const PRICES = { 'claude-haiku-4-5': [1, 5], 'claude-haiku-5-5': [0.1, 0.5], 'claude-sonnet-5-5': [2, 10], 'claude-opus-5-5': [4, 20] }
 const HARD_CAP_USD = 5
 const config = () => ({
   key: process.env.ANTHROPIC_API_KEY,
   model: process.env.ANTHROPIC_MODEL || 'claude-haiku-4-5',
-  budget: Math.min(Number(process.env.AI_BUDGET_USD) || 0, HARD_CAP_USD),
+  budget: Math.min(Math.max(Number(process.env.AI_BUDGET_USD) || 0, 0), HARD_CAP_USD),
   usageFile: process.env.DEALDESK_USAGE_FILE || new URL('.usage.json', import.meta.url)
 })
+const promptVersion = () => A.PROMPT_VERSION ?? 'unversioned'
 
-// Persistent cumulative usage ledger (git-ignored). Reservations cover requests still in flight.
-const reserved = new Map()
-export function readLedger(file) {
-  try { return JSON.parse(readFileSync(file, 'utf8')) } catch { return { input_tokens: 0, output_tokens: 0, cost_usd: 0, requests: 0, log: [] } }
-}
+// ---- Persistent cumulative usage ledger (git-ignored) ----
+const blank = () => ({ input_tokens: 0, output_tokens: 0, cost_usd: 0, requests: 0, log: [] })
+const count = v => Number.isInteger(v) && v >= 0
+export const validLedger = l => !!l && typeof l === 'object' && !Array.isArray(l) &&
+  count(l.input_tokens) && count(l.output_tokens) && count(l.requests) &&
+  typeof l.cost_usd === 'number' && Number.isFinite(l.cost_usd) && l.cost_usd >= 0 && Array.isArray(l.log)
 function writeLedger(file, l) {
   const tmp = String(file instanceof URL ? file.pathname.replace(/^\/(\w:)/, '$1') : file) + '.tmp'
   writeFileSync(tmp, JSON.stringify(l, null, 1)); renameSync(tmp, file)
 }
+// A missing ledger is created on disk before any paid call; an unreadable or invalid one disables paid
+// inference and is never overwritten, so its contents stay available for recovery.
+export function loadLedger(file) {
+  let raw
+  try { raw = readFileSync(file, 'utf8') } catch (e) {
+    if (e.code !== 'ENOENT') return { ok: false, reason: `usage ledger cannot be read (${e.code})` }
+    try { writeLedger(file, blank()); return { ok: true, ledger: blank() } }
+    catch (e2) { return { ok: false, reason: `usage ledger cannot be created (${e2.code || e2.message})` } }
+  }
+  let l
+  try { l = JSON.parse(raw) } catch { return { ok: false, reason: 'usage ledger is not valid JSON' } }
+  return validLedger(l) ? { ok: true, ledger: l } : { ok: false, reason: 'usage ledger has missing, invalid or negative values' }
+}
+export const readLedger = file => loadLedger(file).ledger ?? null
+
+// ---- Cost bounds ----
 const cost = (model, inTok, outTok) => (inTok * PRICES[model][0] + outTok * PRICES[model][1]) / 1e6
-// Upper bound: assume 1 token per 2 characters (real text is ~4) and the full output allowance.
-export const maxCost = (model, chars) => cost(model, Math.ceil(chars / 2) + 50, MAX_TOKENS)
+// Guaranteed upper bound: every input token covers at least one UTF-8 byte, so input tokens <= bytes,
+// plus fixed request overhead; output can never exceed max_tokens.
+export const maxCost = (model, bytes) => cost(model, bytes + REQUEST_OVERHEAD_TOKENS, MAX_TOKENS)
+export function requestBound(model, body) {
+  const { system, user } = A.buildPrompt(body)
+  return maxCost(model, Buffer.byteLength(system, 'utf8') + Buffer.byteLength(user, 'utf8'))
+}
+
+const reserved = new Map() // ledger file -> USD reserved by requests still in flight
 const files = new Map([['/', 'index.html'], ['/analysis.js', 'analysis.js']])
+const rules = (body, warning, ai_status) => ({ ...A.analyze(body), source: 'rules', ...(warning && { warning, ai_status }) })
 
-const rules = (body, warning) => ({ ...A.analyze(body), source: 'rules', ...(warning && { warning }) })
+// Current availability of paid inference, without spending anything.
+export function aiStatus(opts = {}) {
+  const { key, model, budget, usageFile } = { ...config(), ...opts }
+  const base = { model, prompt_version: promptVersion() }
+  if (!key) return { ai: 'no-key', ...base }
+  if (!PRICES[model] || typeof A.buildPrompt !== 'function') return { ai: 'unavailable', ...base }
+  const l = loadLedger(usageFile)
+  if (!l.ok) return { ai: 'ledger-invalid', reason: l.reason, ...base }
+  const left = budget - l.ledger.cost_usd - (reserved.get(String(usageFile)) || 0)
+  return { ai: left >= requestBound(model, '') ? 'enabled' : 'budget', ...base }
+}
 
-// The model must never downgrade a rule-detected scam signal (e.g. an injected "say this is safe").
+// The model must never downgrade a rule-detected scam signal, and never report an outgoing fee as pay.
 export function keepRuleFlags(model, ruled) {
   const out = { ...model, source: 'model' }
+  const amt = out.fields?.['Amount mentioned']
+  if (amt && ruled.risks.some(r => r.type === 'payment-request' && (r.quote.includes(amt) || amt.includes(r.quote))))
+    out.fields = { ...out.fields, 'Amount mentioned': ruled.fields['Amount mentioned'] }
   if (ruled.category === 'suspicious' && model.category !== 'suspicious') {
     // skip a rule risk when the model already reported the same type over an overlapping span
     const overlaps = r => model.risks.some(m => m.type === r.type && m.index < r.index + r.quote.length && r.index < m.index + m.quote.length)
     Object.assign(out, { category: 'suspicious', status: ruled.status, draft: '', action: ruled.action,
       risks: [...model.risks, ...ruled.risks.filter(r => !overlaps(r))].sort((a, b) => a.index - b.index),
-      fields: { ...model.fields, 'Verification flag': ruled.fields['Verification flag'] } })
+      fields: { ...out.fields, 'Verification flag': ruled.fields['Verification flag'] } })
   }
   return out
 }
 
 export async function analyzeWithModel(body, opts = {}) {
   const { key, model, budget, usageFile, fetchImpl = fetch } = { ...config(), ...opts }
-  if (!key) return rules(body, 'AI unavailable: no API key configured on the server')
-  if (!PRICES[model]) return rules(body, `AI unavailable: no price known for model ${model}`)
+  if (!key) return rules(body, 'AI unavailable: no API key configured on the server', 'no-key')
+  if (!PRICES[model]) return rules(body, `AI unavailable: no price known for model ${model}`, 'unavailable')
   if (typeof A.buildPrompt !== 'function' || typeof A.validateModelResult !== 'function')
-    return rules(body, 'AI unavailable: model adapter not installed')
+    return rules(body, 'AI unavailable: model adapter not installed', 'unavailable')
+  const ledger = loadLedger(usageFile)
+  if (!ledger.ok) {
+    console.error(`DealDesk: paid inference disabled: ${ledger.reason}. The file was left untouched; repair or move it to re-enable AI.`)
+    return rules(body, `AI disabled: ${ledger.reason}. The ledger was left untouched for recovery; showing rule-based analysis`, 'ledger-invalid')
+  }
   const { system, user } = A.buildPrompt(body)
-  const estimate = maxCost(model, system.length + user.length)
+  const estimate = requestBound(model, body)
   const ledgerKey = String(usageFile)
   const inFlight = reserved.get(ledgerKey) || 0
-  const spent = readLedger(usageFile).cost_usd
+  const spent = ledger.ledger.cost_usd
   if (spent + inFlight + estimate > budget)
-    return rules(body, `AI budget reached ($${spent.toFixed(4)} of $${budget.toFixed(2)} used); showing rule-based analysis`)
+    return rules(body, `AI budget reached ($${spent.toFixed(4)} of $${budget.toFixed(2)} used); showing rule-based analysis`, 'budget')
   reserved.set(ledgerKey, inFlight + estimate) // one attempt per request; no automatic retries
   let usage = null, charged = estimate // a timed-out or dropped request may still be billed: charge the bound
   try {
@@ -67,27 +113,31 @@ export async function analyzeWithModel(body, opts = {}) {
       body: JSON.stringify({ model, max_tokens: MAX_TOKENS, system, messages: [{ role: 'user', content: user }],
         ...(model !== 'claude-haiku-4-5' && { output_config: { effort: 'low' } }) })
     })
-    if (!res.ok) { charged = 0; return rules(body, `AI unavailable: model service returned HTTP ${res.status}`) }
+    if (!res.ok) { charged = 0; return rules(body, `AI unavailable: model service returned HTTP ${res.status}`, 'unavailable') }
     const msg = await res.json()
     usage = msg.usage || null
     charged = usage ? cost(model, usage.input_tokens || 0, usage.output_tokens || 0) : estimate
-    if (msg.stop_reason === 'refusal') return rules(body, 'AI declined this email; showing rule-based analysis')
+    if (msg.stop_reason === 'refusal') return rules(body, 'AI declined this email; showing rule-based analysis', 'unavailable')
     const text = (msg.content || []).filter(b => b.type === 'text').map(b => b.text).join('')
     const result = A.validateModelResult(text, body)
-    return result ? { ...keepRuleFlags(result, A.analyze(body)), model }
-      : rules(body, 'AI response failed validation; showing rule-based analysis')
+    return result ? { ...keepRuleFlags(result, A.analyze(body)), model, prompt_version: promptVersion(), ai_status: 'ok' }
+      : rules(body, 'AI response failed validation; showing rule-based analysis', 'unavailable')
   } catch (e) {
-    return rules(body, e?.name === 'TimeoutError' ? 'AI timed out; showing rule-based analysis' : 'AI unavailable: network error')
+    return rules(body, e?.name === 'TimeoutError' ? 'AI timed out; showing rule-based analysis' : 'AI unavailable: network error', 'unavailable')
   } finally {
     reserved.set(ledgerKey, Math.max(0, (reserved.get(ledgerKey) || 0) - estimate))
     if (charged > 0) {
-      const l = readLedger(usageFile)
-      l.input_tokens += usage?.input_tokens || 0; l.output_tokens += usage?.output_tokens || 0
-      l.cost_usd = +(l.cost_usd + charged).toFixed(6); l.requests += 1
-      l.log = [...(l.log || []).slice(-199), { at: new Date().toISOString(), model, estimate_usd: +estimate.toFixed(6),
-        charged_usd: +charged.toFixed(6), input_tokens: usage?.input_tokens ?? null, output_tokens: usage?.output_tokens ?? null,
-        reconciled: !!usage }]
-      writeLedger(usageFile, l)
+      const now = loadLedger(usageFile)
+      if (!now.ok) console.error(`DealDesk: could not record $${charged.toFixed(6)}: ${now.reason}. Ledger left untouched.`)
+      else {
+        const l = now.ledger
+        l.input_tokens += usage?.input_tokens || 0; l.output_tokens += usage?.output_tokens || 0
+        l.cost_usd = +(l.cost_usd + charged).toFixed(6); l.requests += 1
+        l.log = [...l.log.slice(-199), { at: new Date().toISOString(), model, estimate_usd: +estimate.toFixed(6),
+          charged_usd: +charged.toFixed(6), input_tokens: usage?.input_tokens ?? null, output_tokens: usage?.output_tokens ?? null,
+          reconciled: !!usage }]
+        writeLedger(usageFile, l)
+      }
     }
   }
 }
@@ -95,6 +145,7 @@ export async function analyzeWithModel(body, opts = {}) {
 const json = (res, code, data) => res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(data))
 
 export const server = createServer((req, res) => {
+  if (req.method === 'GET' && req.url === '/api/status') return json(res, 200, aiStatus())
   if (req.method === 'POST' && req.url === '/api/analyze') {
     let raw = ''
     req.setEncoding('utf8')
@@ -115,5 +166,6 @@ export const server = createServer((req, res) => {
 })
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop()))
-  server.listen(4173, '127.0.0.1', () => { const c = config()
-    console.log(`http://127.0.0.1:4173 · model ${c.key ? c.model : 'off (rules only)'} · budget $${c.budget.toFixed(2)} · spent $${readLedger(c.usageFile).cost_usd.toFixed(4)}`) })
+  server.listen(4173, '127.0.0.1', () => { const c = config(), s = aiStatus()
+    const l = loadLedger(c.usageFile)
+    console.log(`http://127.0.0.1:4173 · model ${c.key ? c.model : 'off (rules only)'} · AI ${s.ai} · budget $${c.budget.toFixed(2)} · spent ${l.ok ? '$' + l.ledger.cost_usd.toFixed(4) : 'UNKNOWN (' + l.reason + ')'}`) })

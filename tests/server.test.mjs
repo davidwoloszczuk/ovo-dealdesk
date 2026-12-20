@@ -8,7 +8,7 @@ import { join } from 'node:path'
 const dir = mkdtempSync(join(tmpdir(), 'dealdesk-'))
 Object.assign(process.env, { ANTHROPIC_API_KEY: '', ANTHROPIC_MODEL: 'claude-haiku-4-5', AI_BUDGET_USD: '0.25',
   DEALDESK_USAGE_FILE: join(dir, 'usage.json') })
-const { analyzeWithModel, server, readLedger, maxCost } = await import('../server.mjs')
+const { analyzeWithModel, server, readLedger, maxCost, requestBound, loadLedger, aiStatus, keepRuleFlags } = await import('../server.mjs')
 
 const body = 'We offer $1,500 for 2 posts by June 4.'
 const reply = (status, json) => async () => ({ ok: status < 300, status, json: async () => json })
@@ -78,7 +78,7 @@ test('requests that would exceed the budget are rejected before any call', async
 test('concurrent requests reserve budget so the total cannot be overspent', async () => {
   const f = ledgerFile('c'); let calls = 0
   const slow = async () => { calls++; await new Promise(r => setTimeout(r, 30)); return { ok: true, status: 200, json: async () => ({ stop_reason: 'end_turn', usage, content: [{ type: 'text', text: okText }] }) } }
-  const one = maxCost('claude-haiku-4-5', 3000)
+  const one = requestBound('claude-haiku-4-5', body)
   await Promise.all([1, 2, 3, 4].map(() => analyzeWithModel(body, { key: 'k', budget: one * 2.5, usageFile: f, fetchImpl: slow })))
   assert.equal(calls, 2)
 })
@@ -94,6 +94,82 @@ test('unknown model is refused because its cost cannot be bounded', async () => 
 test('the API key is never returned to the client', async () => {
   const r = await analyzeWithModel(body, { key: 'sk-ant-secret', usageFile: ledgerFile('e'), fetchImpl: reply(200, { stop_reason: 'end_turn', usage, content: [{ type: 'text', text: okText }] }) })
   assert.doesNotMatch(JSON.stringify(r), /sk-ant/)
+})
+
+// ---- Directive 005: ledger protection and cost bound ----
+import { writeFileSync, readFileSync } from 'node:fs'
+import { analyze as rulesAnalyze } from '../analysis.js'
+const never = async () => assert.fail('paid request must not be sent')
+for (const [name, content] of [['not json', '{oops'], ['negative spend', '{"input_tokens":0,"output_tokens":0,"cost_usd":-1,"requests":0,"log":[]}'],
+  ['NaN-like spend', '{"input_tokens":0,"output_tokens":0,"cost_usd":"0.1","requests":0,"log":[]}'], ['missing fields', '{"cost_usd":0}'],
+  ['fractional counts', '{"input_tokens":1.5,"output_tokens":0,"cost_usd":0,"requests":0,"log":[]}'], ['array', '[]']]) {
+  test(`invalid ledger (${name}) disables paid inference and is preserved`, async () => {
+    const f = ledgerFile('bad-' + name.replace(/\W/g, ''))
+    writeFileSync(f, content)
+    const r = await analyzeWithModel(body, { key: 'k', usageFile: f, fetchImpl: never })
+    assert.equal(r.source, 'rules'); assert.equal(r.ai_status, 'ledger-invalid'); assert.match(r.warning, /ledger/)
+    assert.equal(readFileSync(f, 'utf8'), content, 'corrupted ledger must not be overwritten or reset')
+    assert.equal(aiStatus({ key: 'k', usageFile: f }).ai, 'ledger-invalid')
+  })
+}
+test('missing ledger is initialised on disk before the first paid call', async () => {
+  const f = ledgerFile('fresh'); let ledgerAtCall = null
+  await analyzeWithModel(body, { key: 'k', usageFile: f, fetchImpl: async () => { ledgerAtCall = JSON.parse(readFileSync(f, 'utf8')); return { ok: false, status: 500 } } })
+  assert.deepEqual(ledgerAtCall, { input_tokens: 0, output_tokens: 0, cost_usd: 0, requests: 0, log: [] })
+})
+test('unreadable ledger path disables paid inference', async () => {
+  const r = await analyzeWithModel(body, { key: 'k', usageFile: dir, fetchImpl: never }) // a directory, not a file
+  assert.equal(r.ai_status, 'ledger-invalid')
+})
+test('cost bound covers worst-case tokenisation (1 token per UTF-8 byte) plus overhead', () => {
+  const emoji = '😀'.repeat(1000) // 4000 bytes; a char-based estimate would undercount
+  const bound = requestBound('claude-haiku-4-5', emoji)
+  assert.ok(bound >= maxCost('claude-haiku-4-5', Buffer.byteLength(emoji)), 'bound must be at least the byte count of the email alone')
+  assert.ok(bound >= (Buffer.byteLength(emoji) * 1 + 1500 * 5) / 1e6)
+})
+test('budget is capped at $5 whatever AI_BUDGET_USD says', async () => {
+  const saved = process.env.AI_BUDGET_USD; process.env.AI_BUDGET_USD = '500'
+  const f = ledgerFile('cap'); writeFileSync(f, JSON.stringify({ input_tokens: 0, output_tokens: 0, cost_usd: 4.999, requests: 1, log: [] }))
+  const r = await analyzeWithModel(body, { key: 'k', model: 'claude-haiku-4-5', usageFile: f, fetchImpl: never })
+  process.env.AI_BUDGET_USD = saved
+  assert.equal(r.ai_status, 'budget')
+})
+test('verification allocation of $0.25 is enforced', async () => {
+  const f = ledgerFile('alloc'); writeFileSync(f, JSON.stringify({ input_tokens: 0, output_tokens: 0, cost_usd: 0.2499, requests: 1, log: [] }))
+  const r = await analyzeWithModel(body, { key: 'k', budget: 0.25, usageFile: f, fetchImpl: never })
+  assert.equal(r.ai_status, 'budget'); assert.equal(aiStatus({ key: 'k', budget: 0.25, usageFile: f }).ai, 'budget')
+})
+test('status endpoint reports availability without secrets or spend', async () => {
+  const s = aiStatus({ key: 'sk-ant-secret', usageFile: ledgerFile('status') })
+  assert.equal(s.ai, 'enabled'); assert.equal(s.model, 'claude-haiku-4-5'); assert.ok(s.prompt_version)
+  assert.doesNotMatch(JSON.stringify(s), /sk-ant/)
+  assert.equal(aiStatus({ key: '' }).ai, 'no-key')
+})
+test('successful model results carry model, prompt version and ai_status', async () => {
+  const r = await analyzeWithModel(body, { key: 'k', usageFile: ledgerFile('meta'), fetchImpl: reply(200, { stop_reason: 'end_turn', usage, content: [{ type: 'text', text: okText }] }) })
+  assert.equal(r.ai_status, 'ok'); assert.equal(r.model, 'claude-haiku-4-5'); assert.ok(r.prompt_version)
+})
+// ---- Directive 005: financial direction, model vs rules ----
+const modelSays = (b, fields, category = 'opportunity') => analyzeWithModel(b, { key: 'k', usageFile: ledgerFile('dir'),
+  fetchImpl: reply(200, { stop_reason: 'end_turn', usage, content: [{ type: 'text', text: JSON.stringify({ category, fields, missing: [], risks: [],
+    evidence: Object.values(fields).filter(Boolean).map(q => ({ field: 'Amount mentioned', quote: q })), action: 'x', draft: 'Thanks' }) }] }) })
+test('model cannot report an outgoing shipping fee as compensation', async () => {
+  const r = await modelSays('Please send a $40 shipping fee.', { 'Amount mentioned': '$40' })
+  assert.equal(r.category, 'suspicious'); assert.equal(r.fields['Amount mentioned'], null); assert.equal(r.draft, '')
+  assert.ok(r.risks.some(x => x.quote.includes('$40')), 'evidence of the fee is preserved as a risk')
+})
+test('mixed amounts: model picking the outgoing fee is corrected to the incoming budget', async () => {
+  const r = await modelSays('Our budget is $2,500. Please send a $50 shipping fee.', { 'Amount mentioned': '$50' })
+  assert.equal(r.category, 'suspicious'); assert.equal(r.fields['Amount mentioned'], '$2,500')
+})
+test('legitimate incoming compensation from the model is preserved', async () => {
+  const r = await modelSays('We will pay you $3,000 for two videos by May 4.', { 'Amount mentioned': '$3,000' })
+  assert.equal(r.fields['Amount mentioned'], '$3,000'); assert.notEqual(r.category, 'suspicious')
+})
+test('keepRuleFlags nulls a fee even when the model already says suspicious', () => {
+  const b = 'Send a $40 shipping fee.'
+  const out = keepRuleFlags({ category: 'suspicious', fields: { 'Amount mentioned': '$40' }, risks: [], evidence: [], draft: '' }, rulesAnalyze(b))
+  assert.equal(out.fields['Amount mentioned'], null)
 })
 
 test('HTTP endpoint validates input and stays usable after bad requests', async t => {
