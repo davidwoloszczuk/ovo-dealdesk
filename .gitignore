@@ -2,3 +2,5 @@
 .env*
 node_modules/
 private/
+.usage.json*
+screenshots/
