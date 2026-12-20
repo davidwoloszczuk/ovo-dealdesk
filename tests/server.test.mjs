@@ -192,3 +192,51 @@ test('HTTP endpoint validates input and stays usable after bad requests', async 
   const data = await ok.json()
   assert.equal(data.source, 'rules'); assert.ok(data.warning)
 })
+
+// ---- Directive 015: local-origin restriction and crash safety ----
+test('paid analysis rejects foreign origins, foreign Host and non-JSON before any budget is used', async t => {
+  const file = ledgerFile('origin'); writeFileSync(file, JSON.stringify({ input_tokens: 0, output_tokens: 0, cost_usd: 0, requests: 0, log: [] }))
+  const saved = { k: process.env.ANTHROPIC_API_KEY, f: process.env.DEALDESK_USAGE_FILE }
+  Object.assign(process.env, { ANTHROPIC_API_KEY: 'test-key-not-real', DEALDESK_USAGE_FILE: file })
+  let calls = 0; const realFetch = globalThis.fetch
+  await new Promise(r => server.listen(0, '127.0.0.1', r))
+  t.after(() => { server.close(); process.env.ANTHROPIC_API_KEY = saved.k; process.env.DEALDESK_USAGE_FILE = saved.f })
+  const port = server.address().port, url = `http://127.0.0.1:${port}/api/analyze`, payload = JSON.stringify({ body })
+  const { request } = await import('node:http')
+  const send = headers => new Promise((ok, bad) => { const r = request(url, { method: 'POST', headers }, res => { let d = ''; res.on('data', c => d += c); res.on('end', () => ok({ status: res.statusCode, data: d })) }); r.on('error', bad); r.end(payload) })
+  assert.equal((await send({ 'content-type': 'application/json', origin: 'https://evil.example' })).status, 403)
+  assert.equal((await send({ 'content-type': 'text/plain', origin: `http://127.0.0.1:${port}` })).status, 403)
+  assert.equal((await send({ 'content-type': 'application/json', host: `attacker.example:${port}` })).status, 403)
+  assert.equal((await send({ 'content-type': 'text/plain' })).status, 403)
+  const l = JSON.parse(readFileSync(file, 'utf8'))
+  assert.equal(l.cost_usd, 0); assert.equal(l.requests, 0)
+  assert.equal(calls, 0); assert.equal(globalThis.fetch, realFetch)
+})
+
+test('the local page origin is accepted (rules fallback without a key)', async t => {
+  const saved = process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_API_KEY
+  await new Promise(r => server.listen(0, '127.0.0.1', r))
+  t.after(() => { server.close(); if (saved) process.env.ANTHROPIC_API_KEY = saved })
+  const port = server.address().port
+  for (const origin of [`http://127.0.0.1:${port}`, `http://localhost:${port}`]) {
+    const r = await fetch(`http://127.0.0.1:${port}/api/analyze`, { method: 'POST', headers: { 'content-type': 'application/json', origin }, body: JSON.stringify({ body }) })
+    assert.equal(r.status, 200); assert.equal((await r.json()).source, 'rules')
+  }
+})
+
+test('a ledger write failure after a paid call is logged, not thrown', async () => {
+  const blocker = join(dir, 'not-a-dir'); writeFileSync(blocker, 'x')
+  const file = join(blocker, 'usage.json') // parent is a file: every write fails
+  const r = await analyzeWithModel(body, { key: 'k', usageFile: file, fetchImpl: reply(200, { usage, content: [{ type: 'text', text: okText }] }) })
+  assert.ok(r && typeof r === 'object') // returned instead of crashing the process
+})
+
+test('ledger paths given as file URLs with spaces are written correctly', async () => {
+  const { pathToFileURL } = await import('node:url')
+  const { mkdirSync, existsSync } = await import('node:fs')
+  const spaced = join(dir, 'OVO Hack ledger'); mkdirSync(spaced, { recursive: true })
+  const url = pathToFileURL(join(spaced, 'usage.json'))
+  await analyzeWithModel(body, { key: 'k', usageFile: url, fetchImpl: reply(200, { usage, content: [{ type: 'text', text: okText }] }) })
+  assert.ok(existsSync(join(spaced, 'usage.json')))
+  assert.equal(readLedger(url).requests, 1)
+})

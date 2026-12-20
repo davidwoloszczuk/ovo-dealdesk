@@ -1,5 +1,6 @@
 import { createServer } from 'node:http'
 import { readFileSync, writeFileSync, renameSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import * as A from './analysis.js'
 
 try { process.loadEnvFile(new URL('.env', import.meta.url)) } catch {} // git-ignored; never sent to the browser
@@ -25,8 +26,8 @@ export const validLedger = l => !!l && typeof l === 'object' && !Array.isArray(l
   count(l.input_tokens) && count(l.output_tokens) && count(l.requests) &&
   typeof l.cost_usd === 'number' && Number.isFinite(l.cost_usd) && l.cost_usd >= 0 && Array.isArray(l.log)
 function writeLedger(file, l) {
-  const tmp = String(file instanceof URL ? file.pathname.replace(/^\/(\w:)/, '$1') : file) + '.tmp'
-  writeFileSync(tmp, JSON.stringify(l, null, 1)); renameSync(tmp, file)
+  const path = file instanceof URL ? fileURLToPath(file) : String(file) // decodes %20 etc. on every platform
+  writeFileSync(path + '.tmp', JSON.stringify(l, null, 1)); renameSync(path + '.tmp', path)
 }
 // A missing ledger is created on disk before any paid call; an unreadable or invalid one disables paid
 // inference and is never overwritten, so its contents stay available for recovery.
@@ -138,7 +139,9 @@ export async function analyzeWithModel(body, opts = {}) {
         l.log = [...l.log.slice(-199), { at: new Date().toISOString(), model, estimate_usd: +estimate.toFixed(6),
           charged_usd: +charged.toFixed(6), input_tokens: usage?.input_tokens ?? null, output_tokens: usage?.output_tokens ?? null,
           reconciled: !!usage }]
-        writeLedger(usageFile, l)
+        // Never let a failed ledger write crash the server after the money was spent.
+        try { writeLedger(usageFile, l) }
+        catch (e) { console.error(`DealDesk: could not record ${charged.toFixed(6)} in the usage ledger (${e.code || e.message}).`) }
       }
     }
   }
@@ -146,9 +149,23 @@ export async function analyzeWithModel(body, opts = {}) {
 
 const json = (res, code, data) => res.writeHead(code, { 'Content-Type': 'application/json; charset=utf-8' }).end(JSON.stringify(data))
 
+// Paid analysis is only for the page this server serves. A cross-site page cannot send JSON without a CORS
+// preflight (which this server never approves), its Origin is refused, and a foreign Host (DNS rebinding) is
+// refused. All checks run before any budget is reserved, so a rejected request costs nothing.
+export function localRequestProblem(req, port) {
+  const local = [`127.0.0.1:${port}`, `localhost:${port}`]
+  if (!local.includes(String(req.headers.host || '').toLowerCase())) return 'unexpected Host header'
+  const origin = req.headers.origin
+  if (origin !== undefined && !local.map(h => `http://${h}`).includes(String(origin).toLowerCase())) return 'requests from other origins are not accepted'
+  if (!/^application\/json\b/i.test(String(req.headers['content-type'] || ''))) return 'Content-Type must be application/json'
+  return null
+}
+
 export const server = createServer((req, res) => {
   if (req.method === 'GET' && req.url === '/api/status') return json(res, 200, aiStatus())
   if (req.method === 'POST' && req.url === '/api/analyze') {
+    const problem = localRequestProblem(req, server.address()?.port)
+    if (problem) { req.resume(); return json(res, 403, { error: problem }) }
     let raw = ''
     req.setEncoding('utf8')
     req.on('data', c => { raw += c; if (raw.length > MAX_BODY * 2) req.destroy() })
@@ -157,7 +174,10 @@ export const server = createServer((req, res) => {
       try { body = JSON.parse(raw).body } catch { return json(res, 400, { error: 'Send JSON {"body": "<email text>"}' }) }
       if (typeof body !== 'string') return json(res, 400, { error: 'body must be a string' })
       if (body.length > MAX_BODY) return json(res, 413, { error: `Email exceeds ${MAX_BODY} characters` })
-      json(res, 200, await analyzeWithModel(body))
+      let out
+      try { out = await analyzeWithModel(body) }
+      catch (e) { console.error('DealDesk: analysis failed:', e?.message); out = rules(body, 'AI unavailable: internal error; showing rule-based analysis', 'unavailable') }
+      json(res, 200, out)
     })
     return
   }
@@ -168,6 +188,6 @@ export const server = createServer((req, res) => {
 })
 
 if (process.argv[1] && import.meta.url.endsWith(process.argv[1].replace(/\\/g, '/').split('/').pop()))
-  server.listen(4173, '127.0.0.1', () => { const c = config(), s = aiStatus()
+  server.listen(Number(process.env.PORT) || 4173, '127.0.0.1', () => { const c = config(), s = aiStatus()
     const l = loadLedger(c.usageFile)
-    console.log(`http://127.0.0.1:4173 · model ${c.key ? c.model : 'off (rules only)'} · AI ${s.ai} · budget $${c.budget.toFixed(2)} · spent ${l.ok ? '$' + l.ledger.cost_usd.toFixed(4) : 'UNKNOWN (' + l.reason + ')'}`) })
+    console.log(`http://127.0.0.1:${server.address().port} · model ${c.key ? c.model : 'off (rules only)'} · AI ${s.ai} · budget $${c.budget.toFixed(2)} · spent ${l.ok ? '$' + l.ledger.cost_usd.toFixed(4) : 'UNKNOWN (' + l.reason + ')'}`) })
