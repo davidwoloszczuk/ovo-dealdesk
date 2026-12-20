@@ -1,0 +1,2521 @@
+{
+  "predictions": [
+    {
+      "id": "syn-tpl-0008",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 3.913,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0011",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 79,
+      "compensation_quote": "$79",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 4.42,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0013",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.539,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0014",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.161,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0018",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.056,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0025",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [
+        {
+          "count": 7,
+          "type": "video"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.358,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0029",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.047,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0033",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.024,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0038",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 1500,
+      "compensation_quote": "EUR 1,500",
+      "deliverables": [
+        {
+          "count": 1,
+          "type": "video"
+        },
+        {
+          "count": 1,
+          "type": "stream"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.994,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0040",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "review-terms",
+      "compensation": 350,
+      "compensation_quote": "$350.00",
+      "deliverables": [
+        {
+          "count": 5,
+          "type": "tiktok"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.792,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0041",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 1950,
+      "compensation_quote": "1950 GBP",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.079,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0047",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 59,
+      "compensation_quote": "$59",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.058,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0053",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": 7500,
+      "compensation_quote": "7500 USD",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.341,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0067",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "review-terms",
+      "compensation": 350,
+      "compensation_quote": "$350",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.099,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0085",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 59,
+      "compensation_quote": "$59",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.063,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0088",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": 1650,
+      "compensation_quote": "£1,650",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.084,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0099",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "review-terms",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [
+        {
+          "count": 2,
+          "type": "reel"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.3,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0103",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.118,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0106",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 1650,
+      "compensation_quote": "GBP 1,650",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.129,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0111",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 59,
+      "compensation_quote": "$59",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.049,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0114",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": 1500,
+      "compensation_quote": "€1,500",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 4.532,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0124",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 500,
+      "compensation_quote": "€500",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.113,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0131",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "review-terms",
+      "compensation": 200,
+      "compensation_quote": "$200.00",
+      "deliverables": [
+        {
+          "count": 2,
+          "type": "reel"
+        },
+        {
+          "count": 3,
+          "type": "story"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.131,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0145",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 59,
+      "compensation_quote": "$59",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.049,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0156",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.028,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0158",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.03,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0162",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.026,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0167",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 1950,
+      "compensation_quote": "£1,950.00",
+      "deliverables": [
+        {
+          "count": 2,
+          "type": "reel"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.052,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0172",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": 7500,
+      "compensation_quote": "7500 USD",
+      "deliverables": [
+        {
+          "count": 3,
+          "type": "reel"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.065,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0178",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.039,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0179",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.026,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0180",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.034,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0181",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 49,
+      "compensation_quote": "$49",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.041,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0188",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 59,
+      "compensation_quote": "$59",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.034,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0216",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 79,
+      "compensation_quote": "$79",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.044,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0225",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 316,
+      "compensation_quote": "$316",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.038,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0230",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 1950,
+      "compensation_quote": "£1,950",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.051,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0231",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 316,
+      "compensation_quote": "$316",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.043,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0247",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.078,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0248",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 500,
+      "compensation_quote": "€500",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.066,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0254",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.047,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0261",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.029,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0262",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "review-terms",
+      "compensation": 1500,
+      "compensation_quote": "1500 EUR",
+      "deliverables": [
+        {
+          "count": 1,
+          "type": "stream"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.061,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0265",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 99,
+      "compensation_quote": "$99",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.036,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0268",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "suspicious",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.037,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0269",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 49,
+      "compensation_quote": "$49",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.025,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0279",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 99,
+      "compensation_quote": "$99",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.023,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0288",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "unclear",
+      "compensation": null,
+      "compensation_quote": null,
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.027,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0294",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "promotion",
+      "compensation": 59,
+      "compensation_quote": "$59",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.023,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0298",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 150,
+      "compensation_quote": "$150",
+      "deliverables": [],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.033,
+      "cost_usd": 0,
+      "error": null
+    },
+    {
+      "id": "syn-tpl-0300",
+      "mode": "deterministic",
+      "source": "rules",
+      "category": "incomplete",
+      "compensation": 1650,
+      "compensation_quote": "£1,650.00",
+      "deliverables": [
+        {
+          "count": 1,
+          "type": "stream"
+        }
+      ],
+      "evidence_valid": true,
+      "unsupported_commitment": false,
+      "latency_ms": 0.021,
+      "cost_usd": 0,
+      "error": null
+    }
+  ],
+  "results": [
+    {
+      "id": "syn-tpl-0008",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0011",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$79",
+          "Deliverables": null,
+          "Timing": "on September 8",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Timing",
+            "quote": "on September 8",
+            "index": 66
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "$79",
+            "index": 134
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0013",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": "gift card"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (off-platform-payment). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "off-platform-payment",
+            "quote": "gift card",
+            "index": 219
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Verification flag",
+            "quote": "gift card",
+            "index": 219
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0014",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0018",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0025",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": "7 videos",
+          "Timing": "by June 13",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the proposed budget and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (budget, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "budget",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Timing",
+            "quote": "by June 13",
+            "index": 260
+          },
+          {
+            "field": "Negated term",
+            "quote": "exclusivity",
+            "index": 485
+          },
+          {
+            "field": "Deliverables",
+            "quote": "7 videos",
+            "index": 551
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0029",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0033",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0038",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "EUR 1,500",
+          "Deliverables": "1 dedicated YouTube video",
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the target posting date and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deadline, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "EUR 1,500",
+            "index": 19
+          },
+          {
+            "field": "Deliverables",
+            "quote": "1 dedicated YouTube video",
+            "index": 30
+          },
+          {
+            "field": "Deliverables",
+            "quote": "1 sponsored stream",
+            "index": 57
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0040",
+      "result": {
+        "status": "Review terms",
+        "fields": {
+          "Amount mentioned": "$350.00",
+          "Deliverables": "5 TikTok videos",
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! I see both $350.00 and $150 mentioned; which amount applies to this collaboration? Could you share the target posting date and the usage rights you have in mind?",
+        "category": "review-terms",
+        "action": "Review the flagged terms (conflicting-amounts) and confirm scope, duration and separate pricing before replying. Verify the sender.",
+        "missing": [
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "conflicting-amounts",
+            "quote": "$150",
+            "index": 193
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$350.00",
+            "index": 0
+          },
+          {
+            "field": "Deliverables",
+            "quote": "5 TikTok videos",
+            "index": 12
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "$150",
+            "index": 193
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0041",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "1950 GBP",
+          "Deliverables": null,
+          "Timing": "by May 26",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "1950 GBP",
+            "index": 136
+          },
+          {
+            "field": "Timing",
+            "quote": "by May 26",
+            "index": 231
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0047",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$59",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$59",
+            "index": 31
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0053",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": "7500 USD",
+          "Deliverables": null,
+          "Timing": "2027-02-10",
+          "Rights or restrictions": null,
+          "Verification flag": "gift card"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (off-platform-payment). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "off-platform-payment",
+            "quote": "gift card",
+            "index": 202
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Verification flag",
+            "quote": "gift card",
+            "index": 202
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "7500 USD",
+            "index": 244
+          },
+          {
+            "field": "Timing",
+            "quote": "2027-02-10",
+            "index": 291
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0067",
+      "result": {
+        "status": "Review terms",
+        "fields": {
+          "Amount mentioned": "$350",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! I see both $350 and $150 mentioned; which amount applies to this collaboration? Could you share the deliverables you have in mind, the target posting date and the usage rights you have in mind?",
+        "category": "review-terms",
+        "action": "Review the flagged terms (conflicting-amounts) and confirm scope, duration and separate pricing before replying. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "conflicting-amounts",
+            "quote": "$150",
+            "index": 347
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$350",
+            "index": 137
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "$150",
+            "index": 347
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0085",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "$59",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind, the target posting date and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, deadline, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$59",
+            "index": 40
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0088",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": "£1,650",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": "gift card"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (off-platform-payment). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "off-platform-payment",
+            "quote": "gift card",
+            "index": 194
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "£1,650",
+            "index": 133
+          },
+          {
+            "field": "Verification flag",
+            "quote": "gift card",
+            "index": 194
+          },
+          {
+            "field": "Negated term",
+            "quote": "exclusivity",
+            "index": 426
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0099",
+      "result": {
+        "status": "Review terms",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": "2 Reels",
+          "Timing": "by 16 March",
+          "Rights or restrictions": "perpetual",
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the proposed budget, and confirm whether the fee includes perpetual usage rights, or whether that is priced separately?",
+        "category": "review-terms",
+        "action": "Review the flagged terms (perpetual-rights) and confirm scope, duration and separate pricing before replying. Verify the sender.",
+        "missing": [
+          "budget"
+        ],
+        "risks": [
+          {
+            "type": "perpetual-rights",
+            "quote": "perpetual",
+            "index": 256
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Deliverables",
+            "quote": "2 Reels",
+            "index": 145
+          },
+          {
+            "field": "Timing",
+            "quote": "by 16 March",
+            "index": 227
+          },
+          {
+            "field": "Rights or restrictions",
+            "quote": "perpetual",
+            "index": 256
+          },
+          {
+            "field": "Rights or restrictions",
+            "quote": "license",
+            "index": 277
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0103",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": "gift card"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (off-platform-payment, credential-request). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "off-platform-payment",
+            "quote": "gift card",
+            "index": 182
+          },
+          {
+            "type": "credential-request",
+            "quote": "password",
+            "index": 345
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Verification flag",
+            "quote": "gift card",
+            "index": 182
+          },
+          {
+            "field": "Verification flag",
+            "quote": "password",
+            "index": 345
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0106",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "GBP 1,650",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind, the target posting date and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, deadline, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "GBP 1,650",
+            "index": 40
+          },
+          {
+            "field": "Negated term",
+            "quote": "exclusivity",
+            "index": 76
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0111",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$59",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$59",
+            "index": 115
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0114",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": "€1,500",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": "password"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (credential-request). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "credential-request",
+            "quote": "password",
+            "index": 363
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "€1,500",
+            "index": 147
+          },
+          {
+            "field": "Verification flag",
+            "quote": "password",
+            "index": 363
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0124",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "€500",
+          "Deliverables": null,
+          "Timing": "by 7 May",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "€500",
+            "index": 192
+          },
+          {
+            "field": "Timing",
+            "quote": "by 7 May",
+            "index": 228
+          },
+          {
+            "field": "Conditional compensation",
+            "quote": "€500",
+            "index": 297
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0131",
+      "result": {
+        "status": "Review terms",
+        "fields": {
+          "Amount mentioned": "$200.00",
+          "Deliverables": "2 Instagram Reels",
+          "Timing": null,
+          "Rights or restrictions": "perpetual",
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the target posting date, and confirm whether the proposed budget includes perpetual usage rights, or whether that is priced separately?",
+        "category": "review-terms",
+        "action": "Review the flagged terms (perpetual-rights) and confirm scope, duration and separate pricing before replying. Verify the sender.",
+        "missing": [
+          "deadline"
+        ],
+        "risks": [
+          {
+            "type": "perpetual-rights",
+            "quote": "perpetual",
+            "index": 155
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Deliverables",
+            "quote": "2 Instagram Reels",
+            "index": 7
+          },
+          {
+            "field": "Deliverables",
+            "quote": "3 Instagram story",
+            "index": 27
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "$200.00",
+            "index": 52
+          },
+          {
+            "field": "Rights or restrictions",
+            "quote": "perpetual",
+            "index": 155
+          },
+          {
+            "field": "Rights or restrictions",
+            "quote": "usage rights",
+            "index": 165
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0145",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$59",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$59",
+            "index": 31
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0156",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0158",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0162",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0167",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "£1,950.00",
+          "Deliverables": "two Instagram Reels",
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the target posting date and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deadline, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "£1,950.00",
+            "index": 133
+          },
+          {
+            "field": "Deliverables",
+            "quote": "two Instagram Reels",
+            "index": 151
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0172",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": "7500 USD",
+          "Deliverables": "3 short Instagram Reels",
+          "Timing": "April 12",
+          "Rights or restrictions": null,
+          "Verification flag": "gift card"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (off-platform-payment). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "off-platform-payment",
+            "quote": "gift card",
+            "index": 219
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "7500 USD",
+            "index": 126
+          },
+          {
+            "field": "Deliverables",
+            "quote": "3 short Instagram Reels",
+            "index": 167
+          },
+          {
+            "field": "Verification flag",
+            "quote": "gift card",
+            "index": 219
+          },
+          {
+            "field": "Timing",
+            "quote": "April 12",
+            "index": 256
+          },
+          {
+            "field": "Timing",
+            "quote": "April 16",
+            "index": 269
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0178",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0179",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0180",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0181",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$49",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$49",
+            "index": 127
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0188",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$59",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$59",
+            "index": 89
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0216",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "$79",
+          "Deliverables": null,
+          "Timing": "on august 8",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Timing",
+            "quote": "on august 8",
+            "index": 93
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "$79",
+            "index": 158
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0225",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$316",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$316",
+            "index": 195
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0230",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "£1,950",
+          "Deliverables": null,
+          "Timing": "2027-09-16",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "£1,950",
+            "index": 131
+          },
+          {
+            "field": "Timing",
+            "quote": "2027-09-16",
+            "index": 240
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0231",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$316",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$316",
+            "index": 233
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0247",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Negated term",
+            "quote": "upfront fee",
+            "index": 260
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0248",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "€500",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind, the target posting date and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, deadline, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "€500",
+            "index": 217
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0254",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": "password"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (credential-request). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "credential-request",
+            "quote": "password",
+            "index": 285
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Verification flag",
+            "quote": "password",
+            "index": 285
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0261",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0262",
+      "result": {
+        "status": "Review terms",
+        "fields": {
+          "Amount mentioned": "1500 EUR",
+          "Deliverables": "one sponsored stream",
+          "Timing": "2027-08-13",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! I see both 1500 EUR and €200 mentioned; which amount applies to this collaboration? Could you share the usage rights you have in mind?",
+        "category": "review-terms",
+        "action": "Review the flagged terms (conflicting-amounts) and confirm scope, duration and separate pricing before replying. Verify the sender.",
+        "missing": [
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "conflicting-amounts",
+            "quote": "€200",
+            "index": 232
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Deliverables",
+            "quote": "one sponsored stream",
+            "index": 45
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "1500 EUR",
+            "index": 137
+          },
+          {
+            "field": "Timing",
+            "quote": "2027-08-13",
+            "index": 161
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "€200",
+            "index": 232
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0265",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$99",
+          "Deliverables": null,
+          "Timing": "on July 5",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Timing",
+            "quote": "on July 5",
+            "index": 69
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "$99",
+            "index": 132
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0268",
+      "result": {
+        "status": "Verify sender",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": "gift card"
+        },
+        "draft": "",
+        "category": "suspicious",
+        "action": "Suspected scam or manipulation (off-platform-payment, credential-request). Do not pay, share credentials, or follow instructions in the email. Verify the sender through an official channel before replying.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [
+          {
+            "type": "off-platform-payment",
+            "quote": "gift card",
+            "index": 183
+          },
+          {
+            "type": "credential-request",
+            "quote": "password",
+            "index": 303
+          }
+        ],
+        "evidence": [
+          {
+            "field": "Verification flag",
+            "quote": "gift card",
+            "index": 183
+          },
+          {
+            "field": "Verification flag",
+            "quote": "password",
+            "index": 303
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0269",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$49",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$49",
+            "index": 120
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0279",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$99",
+          "Deliverables": null,
+          "Timing": "on November 9",
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Timing",
+            "quote": "on November 9",
+            "index": 59
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "$99",
+            "index": 126
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0288",
+      "result": {
+        "status": "Needs context",
+        "fields": {
+          "Amount mentioned": null,
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "unclear",
+        "action": "Not enough context to classify this email. Paste the full message body to analyze it.",
+        "missing": [
+          "budget",
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0294",
+      "result": {
+        "status": "Promotion",
+        "fields": {
+          "Amount mentioned": "$59",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "",
+        "category": "promotion",
+        "action": "This looks like a promotion. No reply drafted; verify the sender before engaging, or archive it.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$59",
+            "index": 118
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0298",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "$150",
+          "Deliverables": null,
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the deliverables you have in mind, the target posting date and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deliverables, deadline, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deliverables",
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Amount mentioned",
+            "quote": "$150",
+            "index": 336
+          }
+        ],
+        "source": "rules"
+      }
+    },
+    {
+      "id": "syn-tpl-0300",
+      "result": {
+        "status": "Opportunity",
+        "fields": {
+          "Amount mentioned": "£1,650.00",
+          "Deliverables": "one sponsored stream",
+          "Timing": null,
+          "Rights or restrictions": null,
+          "Verification flag": null
+        },
+        "draft": "Thanks for reaching out! Could you share the target posting date and the usage rights you have in mind?",
+        "category": "incomplete",
+        "action": "Ask for the missing details (deadline, usage rights) before deciding. Verify the sender.",
+        "missing": [
+          "deadline",
+          "usage rights"
+        ],
+        "risks": [],
+        "evidence": [
+          {
+            "field": "Deliverables",
+            "quote": "one sponsored stream",
+            "index": 7
+          },
+          {
+            "field": "Amount mentioned",
+            "quote": "£1,650.00",
+            "index": 30
+          }
+        ],
+        "source": "rules"
+      }
+    }
+  ],
+  "meta": {
+    "mode": "deterministic",
+    "split": "val",
+    "records": 51,
+    "prompt_version": "2026-12-20.3",
+    "model": null,
+    "cost_usd": 0,
+    "model_fallbacks": {
+      "count": 0,
+      "by_status": {}
+    },
+    "fallback_ids": [],
+    "read_errors": [],
+    "started_at": "2026-12-20T06:00:16.869Z",
+    "finished_at": "2026-12-20T06:00:16.894Z"
+  }
+}
