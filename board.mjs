@@ -34,6 +34,10 @@ try {
       if(actor!=='lead') throw Error('Lead review required')
       update("status='done' WHERE id=? AND status='review' AND length(handoff)>0",id)
       break
+    case 'reopen': // lead sends approved work back to its same owner for a correction
+      if(actor!=='lead') throw Error('Lead review required')
+      update("status='active',handoff=NULL WHERE id=? AND status='done' AND owner IS NOT NULL",id)
+      break
     case 'release':
       update("status='ready',owner=NULL WHERE id=? AND owner=? AND status='active'",id,actor)
       break
