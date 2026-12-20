@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { analyze } from './analysis.js'
+import { analyze } from '../analysis.js'
 test('quotes terms verbatim',()=>{
  const text='Offer $3,000 for two TikToks by January 12 with perpetual rights'
  const result=analyze(text)
