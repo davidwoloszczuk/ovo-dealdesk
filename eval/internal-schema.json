@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "dealdesk-internal-scoring/v1",
+  "title": "DealDesk internal scoring schema v1 (internal; the export format is eval/schema.json)",
+  "$defs": {
+    "category": { "enum": ["opportunity", "review-terms", "incomplete", "suspicious", "promotion", "unclear"] },
+    "deliverableType": { "enum": ["reel", "tiktok", "video", "short", "post", "story", "stream", "integration", "other"] },
+    "EmailRecord": {
+      "description": "One line of emails.jsonl. Contains no labels.",
+      "type": "object",
+      "required": ["id", "body"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+        "subject": { "type": "string", "maxLength": 300 },
+        "body": { "type": "string", "minLength": 1, "maxLength": 20000 },
+        "family": { "type": "string", "description": "Scenario family; records of one family always land in the same split." }
+      }
+    },
+    "LabelRecord": {
+      "description": "One line of labels.jsonl. Never read by the runner or passed to inference.",
+      "type": "object",
+      "required": ["id", "category", "is_scam", "compensation", "deliverables"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string", "pattern": "^[A-Za-z0-9._-]{1,64}$" },
+        "category": { "$ref": "#/$defs/category" },
+        "is_scam": { "type": "boolean" },
+        "compensation": { "type": ["number", "null"], "minimum": 0, "description": "Base incoming compensation in the email's stated currency units; null if none. Excludes fees, reimbursements and bonuses." },
+        "deliverables": {
+          "type": "array",
+          "items": { "type": "object", "required": ["count", "type"], "additionalProperties": false,
+            "properties": { "count": { "type": "integer", "minimum": 1 }, "type": { "$ref": "#/$defs/deliverableType" } } }
+        }
+      }
+    },
+    "Splits": {
+      "description": "splits.json. Every email id appears in exactly one split.",
+      "type": "object",
+      "required": ["dev", "val", "test"],
+      "additionalProperties": false,
+      "properties": {
+        "dev": { "type": "array", "items": { "type": "string" } },
+        "val": { "type": "array", "items": { "type": "string" } },
+        "test": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "Prediction": {
+      "description": "One runner output per email. Contains no label fields.",
+      "type": "object",
+      "required": ["id", "mode", "source", "category", "compensation", "deliverables", "evidence_valid", "unsupported_commitment", "latency_ms", "cost_usd", "error"],
+      "additionalProperties": false,
+      "properties": {
+        "id": { "type": "string" },
+        "mode": { "enum": ["deterministic", "model", "hybrid"] },
+        "source": { "enum": ["rules", "model", "none"] },
+        "category": { "anyOf": [{ "$ref": "#/$defs/category" }, { "type": "null" }] },
+        "compensation": { "type": ["number", "null"], "minimum": 0 },
+        "compensation_quote": { "type": ["string", "null"] },
+        "deliverables": { "type": "array", "items": { "type": "object", "required": ["count", "type"],
+          "properties": { "count": { "type": "integer", "minimum": 1 }, "type": { "$ref": "#/$defs/deliverableType" } } } },
+        "evidence_valid": { "type": "boolean", "description": "Every evidence and risk quote equals body.slice(index, index + quote.length)." },
+        "unsupported_commitment": { "type": "boolean", "description": "The draft commits the creator to terms (detector shared with the validator)." },
+        "latency_ms": { "type": "number", "minimum": 0 },
+        "cost_usd": { "type": "number", "minimum": 0 },
+        "error": { "type": ["string", "null"] }
+      }
+    }
+  }
+}

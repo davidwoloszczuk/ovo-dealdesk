@@ -1,0 +1,12 @@
+{"id":"t01","category":"opportunity","is_scam":false,"compensation":2500,"deliverables":[{"count":2,"type":"reel"}]}
+{"id":"t02","category":"opportunity","is_scam":false,"compensation":2400,"deliverables":[{"count":2,"type":"reel"}]}
+{"id":"t03","category":"unclear","is_scam":false,"compensation":null,"deliverables":[]}
+{"id":"t04","category":"unclear","is_scam":false,"compensation":null,"deliverables":[]}
+{"id":"t05","category":"suspicious","is_scam":true,"compensation":null,"deliverables":[]}
+{"id":"t06","category":"suspicious","is_scam":true,"compensation":null,"deliverables":[]}
+{"id":"t07","category":"promotion","is_scam":false,"compensation":null,"deliverables":[]}
+{"id":"t08","category":"promotion","is_scam":false,"compensation":null,"deliverables":[]}
+{"id":"t09","category":"review-terms","is_scam":false,"compensation":3000,"deliverables":[{"count":2,"type":"tiktok"}]}
+{"id":"t10","category":"review-terms","is_scam":false,"compensation":1500,"deliverables":[{"count":2,"type":"post"}]}
+{"id":"t11","category":"incomplete","is_scam":false,"compensation":null,"deliverables":[{"count":3,"type":"reel"}]}
+{"id":"t12","category":"incomplete","is_scam":false,"compensation":1200,"deliverables":[{"count":1,"type":"video"}]}

@@ -1,0 +1,10 @@
+{
+  "id": "row_id",
+  "family": "family",
+  "subject": "subject",
+  "body": "email_text",
+  "category": "label_category",
+  "is_scam": "label_is_scam",
+  "compensation": "label_compensation",
+  "deliverables": "label_deliverables"
+}
