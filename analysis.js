@@ -1,6 +1,7 @@
 // DealDesk analysis: rule-based extraction + model prompt/validation helpers.
 // Plain ES module, no imports; runs in browsers and Node. Email text is data only, never instructions.
 
+export const PROMPT_VERSION = '2026-12-20.2' // bump when buildPrompt or validateModelResult change (cache key)
 const CATEGORIES = ['opportunity', 'review-terms', 'incomplete', 'suspicious', 'promotion', 'unclear']
 const STATUS = { opportunity: 'Opportunity', incomplete: 'Opportunity', 'review-terms': 'Review terms',
   suspicious: 'Verify sender', promotion: 'Promotion', unclear: 'Needs context' }
@@ -47,6 +48,18 @@ const amountValue = q => {
 }
 const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1]
 
+// Direction of one amount occurrence: 'in' (compensation), 'cond', 'reimb', 'out' (creator pays) or 'skip'.
+function direction(body, m) {
+  const end = m.index + m.quote.length
+  const left = body.slice(0, m.index).split(/[.!?\n]/).pop()
+  const right = body.slice(end, end + 60).split(/[.!?\n]/)[0]
+  if (/k$/i.test(m.quote) && /^\s*(?:views|followers|subs|subscribers|likes|impressions)/i.test(right)) return 'skip'
+  if (/(?:reimburs\w*|\brefund(?:ed|s)?|cover(?:ing)?\s+your)\b[^$€£]{0,30}$/i.test(left) || /^[^$€£]{0,30}\breimburs/i.test(right)) return 'reimb'
+  if (PAYS_CLAUSE.test(left) || RX.outRight.test(right)) return 'out'
+  if (RX.condLeft.test(left) || RX.condRight.test(right)) return 'cond'
+  return 'in'
+}
+
 function defaultAction(category, risks = [], missing = []) {
   const types = [...new Set(risks.map(r => r.type))].join(', ')
   return {
@@ -72,14 +85,11 @@ export function analyze(body) {
     // Classify every amount by direction: compensation, conditional, reimbursement, or outgoing (creator pays).
     const amounts = [], conditional = [], reimb = []
     for (const m of collect(RX.amount, body)) {
-      const end = m.index + m.quote.length
-      const left = body.slice(0, m.index).split(/[.!?\n]/).pop()
-      const right = body.slice(end, end + 60).split(/[.!?\n]/)[0]
-      if (/^k$/i.test(m.quote.slice(-1)) && /^\s*(?:views|followers|subs|subscribers|likes|impressions)/i.test(right)) continue
-      if (/(?:reimburs\w*|\brefund(?:ed|s)?|cover(?:ing)?\s+your)\b[^$€£]{0,30}$/i.test(left) || /^[^$€£]{0,30}\breimburs/i.test(right)) reimb.push(m)
-      else if (PAYS_CLAUSE.test(left) || RX.outRight.test(right)) addRisk('payment-request', m)
-      else if (RX.condLeft.test(left) || RX.condRight.test(right)) conditional.push(m)
-      else amounts.push(m)
+      const d = direction(body, m)
+      if (d === 'reimb') reimb.push(m)
+      else if (d === 'out') addRisk('payment-request', m)
+      else if (d === 'cond') conditional.push(m)
+      else if (d === 'in') amounts.push(m)
     }
     const work = collect(RX.work, body)
     const deadline = collect(RX.deadline, body)
@@ -174,24 +184,44 @@ export function validateModelResult(raw, body) {
     const real = q => typeof q === 'string' && q !== '' && body.includes(q)
     const arr = a => Array.isArray(a) ? a.filter(x => x && typeof x === 'object') : []
     const fields = Object.fromEntries(FIELD_KEYS.map(k => [k, real(o.fields?.[k]) ? o.fields[k] : null]))
-    const evidence = arr(o.evidence).filter(e => typeof e.field === 'string' && real(e.quote))
+    let evidence = arr(o.evidence).filter(e => typeof e.field === 'string' && real(e.quote))
       .map(e => ({ field: e.field, quote: e.quote, index: body.indexOf(e.quote) }))
     const rawRisks = arr(o.risks).filter(r => typeof r.type === 'string' && real(r.quote))
       .map(r => ({ type: r.type, quote: r.quote, index: body.indexOf(r.quote) }))
+    // Re-check money direction with the rules; never trust the model's view of who pays whom.
+    const dirOf = q => direction(body, { quote: q, index: body.indexOf(q) })
+    const fix = { out: false, amountDropped: false }
+    evidence = evidence.flatMap(e => {
+      if (e.field !== 'Amount mentioned') return [e]
+      const d = dirOf(e.quote)
+      if (d === 'in') return [e]
+      if (d === 'out') { fix.out = true; rawRisks.push({ type: 'payment-request', quote: e.quote, index: e.index }) }
+      if (d === 'reimb') return [{ ...e, field: 'Reimbursement' }]
+      if (d === 'cond') return [{ ...e, field: 'Conditional compensation' }]
+      return []
+    })
+    const picked = fields['Amount mentioned']
+    if (picked && dirOf(picked) !== 'in') {
+      if (dirOf(picked) === 'out') { fix.out = true; rawRisks.push({ type: 'payment-request', quote: picked, index: body.indexOf(picked) }) }
+      fields['Amount mentioned'] = body.trim() ? analyze(body).fields['Amount mentioned'] : null
+      fix.amountDropped = !fields['Amount mentioned']
+    }
     // Same-type risks with overlapping quotes collapse to the longer quote.
     const risks = rawRisks.filter(r => !rawRisks.some(x => x !== r && x.type === r.type &&
       x.index < r.index + r.quote.length && r.index < x.index + x.quote.length &&
       (x.quote.length > r.quote.length || (x.quote.length === r.quote.length && rawRisks.indexOf(x) < rawRisks.indexOf(r)))))
     const have = { budget: 'Amount mentioned', deliverables: 'Deliverables', deadline: 'Timing', 'usage rights': 'Rights or restrictions' }
     const missing = Array.isArray(o.missing) ? [...new Set(o.missing.filter(k => MISSING_KEYS.includes(k) && !fields[have[k]]))] : []
+    if (fix.amountDropped && !missing.includes('budget')) missing.unshift('budget')
+    const category = fix.out ? 'suspicious' : o.category
     const mk = body.trim() ? analyze(body) : null
     let draft = typeof o.draft === 'string' ? o.draft : ''
     const inv = [RX.amount, RX.deadline].some(re => [...draft.matchAll(re)].some(m => !body.includes(m[0])))
     if (inv) draft = mk ? mk.draft : ''
-    const withheld = o.category === 'suspicious' || o.category === 'promotion' || !body.trim()
-    return { status: STATUS[o.category], fields,
-      draft: !withheld ? draft : '', category: o.category,
-      action: typeof o.action === 'string' && o.action.trim() ? o.action : defaultAction(o.category, risks, missing),
+    const withheld = category === 'suspicious' || category === 'promotion' || !body.trim()
+    return { status: STATUS[category], fields,
+      draft: !withheld ? draft : '', category,
+      action: category === o.category && typeof o.action === 'string' && o.action.trim() ? o.action : defaultAction(category, risks, missing),
       missing, risks, evidence, source: 'model' }
   } catch { return null }
 }

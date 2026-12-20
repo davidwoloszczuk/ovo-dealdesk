@@ -87,6 +87,36 @@ test('amount quotes never include trailing punctuation', () => {
   assert.equal(amt('We pay $1,250, plus shipping, for one Reel.'), '$1,250')
   assert.equal(amt('Budget: $12,500.50 for 3 posts.'), '$12,500.50')
 })
+// Directive 005: validateModelResult must check money direction against the rules
+const claim = (body, amount, category = 'opportunity') => validateModelResult({ category, action: 'x', draft: 'Thanks', missing: [], risks: [],
+  fields: { 'Amount mentioned': amount }, evidence: [{ field: 'Amount mentioned', quote: amount }] }, body)
+test('validator: outgoing fee claimed as pay is removed and flagged', () => {
+  const b = 'Please send a $40 shipping fee.', r = claim(b, '$40')
+  assert.equal(r.fields['Amount mentioned'], null); assert.equal(r.category, 'suspicious'); assert.equal(r.draft, '')
+  assert.ok(!r.evidence.some(e => e.field === 'Amount mentioned'))
+  assert.ok(r.risks.some(x => x.type === 'payment-request' && x.quote.includes('$40')))
+})
+test('validator: mixed in/out keeps the incoming budget', () => {
+  const r = claim('Our budget is $2,500. Please send a $50 shipping fee.', '$50')
+  assert.equal(r.fields['Amount mentioned'], '$2,500'); assert.equal(r.category, 'suspicious')
+})
+test('validator: reimbursement claimed as pay moves to Reimbursement', () => {
+  const b = 'We will reimburse your $40 shipping expense.', r = claim(b, '$40')
+  assert.equal(r.fields['Amount mentioned'], null)
+  assert.ok(r.evidence.some(e => e.field === 'Reimbursement' && e.quote.includes('$40')))
+})
+test('validator: bonus claimed as base pay moves to Conditional compensation', () => {
+  const b = 'Your compensation is $500 plus a $100 bonus.', r = claim(b, '$100')
+  assert.equal(r.fields['Amount mentioned'], '$500')
+  assert.ok(r.evidence.some(e => e.field === 'Conditional compensation' && e.quote.includes('$100')))
+})
+test('validator: legitimate incoming pay is preserved', () => {
+  const r = claim('We will pay you $3,000 for two videos by May 4.', '$3,000')
+  assert.equal(r.fields['Amount mentioned'], '$3,000'); assert.equal(r.category, 'opportunity')
+})
+test('PROMPT_VERSION is exported for cache identity', async () => {
+  const m = await import('../analysis.js'); assert.equal(typeof m.PROMPT_VERSION, 'string'); assert.ok(m.PROMPT_VERSION.length > 0)
+})
 // Boundary conditions
 test('evidence indexes stay correct with repeated quotes and unicode', () => {
   const b = '😀 Offer $500 for one Reel. Again: $500 for one Reel by May 2.', r = analyze(b)
