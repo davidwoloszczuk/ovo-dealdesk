@@ -117,6 +117,54 @@ test('validator: legitimate incoming pay is preserved', () => {
 test('PROMPT_VERSION is exported for cache identity', async () => {
   const m = await import('../analysis.js'); assert.equal(typeof m.PROMPT_VERSION, 'string'); assert.ok(m.PROMPT_VERSION.length > 0)
 })
+// Directive 006 regressions
+test('DEFECT 001: negated upfront fee is not a payment request', () => {
+  const r = analyze('We offer $900 for two posts. No upfront fees required.')
+  assert.notEqual(r.category, 'suspicious'); assert.equal(r.fields['Amount mentioned'], '$900')
+  assert.ok(!r.risks.some(x => x.type === 'payment-request'))
+})
+test('DEFECT 001: other negations of fees are respected but real fees still flag', () => {
+  for (const b of ['We offer $900 for two posts. There are no processing fees.', 'We pay $900 for two posts, without any upfront payment from you.'])
+    assert.notEqual(analyze(b).category, 'suspicious', b)
+  assert.equal(analyze('We offer $900 for two posts. No upfront fees, but please pay a $30 processing fee to register.').category, 'suspicious')
+})
+test('DEFECT 002: negated exclusivity is not an active restriction', () => {
+  const r = analyze('We offer $900 for two posts. No exclusivity required.')
+  assert.ok(!r.risks.some(x => x.type === 'exclusivity')); assert.notEqual(r.category, 'review-terms')
+  assert.equal(r.fields['Rights or restrictions'], null)
+  for (const b of ['We offer $900 for two posts on a non-exclusive basis.', 'We offer $900 for two posts; exclusivity is not required.'])
+    assert.ok(!analyze(b).risks.some(x => x.type === 'exclusivity'), b)
+  assert.ok(analyze('We offer $900 for two posts with 6 months exclusivity.').risks.some(x => x.type === 'exclusivity'))
+})
+test('DEFECT 002: trailing negations ("Exclusivity: none", "Fees: none") are respected', () => {
+  assert.ok(!analyze('Exclusivity: none. $800 for 2 posts by July 1.').risks.some(x => x.type === 'exclusivity'))
+  assert.notEqual(analyze('Fees: none. We pay $800 for 2 posts by July 1.').category, 'suspicious')
+})
+const modelOut = (body, extra) => validateModelResult({ category: 'opportunity', fields: {}, missing: [], risks: [], evidence: [], action: 'Reply with questions', draft: 'Thanks!', ...extra }, body)
+test('DEFECT 003: draft that commits the creator to unsupported terms is replaced', () => {
+  const body = 'We offer $3,000 for two posts by June 4.'
+  const r = modelOut(body, { draft: 'We accept perpetual global rights and exclusivity for 12 months.' })
+  assert.doesNotMatch(r.draft, /accept|perpetual|exclusiv|12 months/i)
+  assert.equal(r.draft, analyze(body).draft)
+})
+test('DEFECT 003: other acceptance wording is replaced too', () => {
+  const body = 'We offer $3,000 for two posts by June 4.'
+  for (const d of ['Great, we agree to your terms!', 'Deal! We will sign today.', 'Happy to proceed, we confirm we will deliver.'])
+    assert.doesNotMatch(modelOut(body, { draft: d }).draft, /agree|sign|confirm we will|happy to proceed|deal!/i, d)
+  assert.equal(modelOut(body, { draft: 'Thanks! Could you share the usage rights you need?' }).draft, 'Thanks! Could you share the usage rights you need?')
+})
+test('DEFECT 004: contradictory "accept" recommendation on a scam is overridden', () => {
+  const body = 'Please send a $40 shipping fee.'
+  for (const category of ['opportunity', 'suspicious']) {
+    const r = modelOut(body, { category, action: 'Accept immediately.', fields: { 'Amount mentioned': '$40' } })
+    assert.equal(r.category, 'suspicious'); assert.equal(r.draft, '')
+    assert.doesNotMatch(r.action, /accept immediately/i); assert.match(r.action, /verify/i)
+  }
+})
+test('DEFECT 004: unsafe recommendations are replaced in any category', () => {
+  const r = modelOut('We offer $3,000 for two posts by June 4.', { action: 'Send them your bank password and agree now.' })
+  assert.doesNotMatch(r.action, /password|agree now/i)
+})
 // Boundary conditions
 test('evidence indexes stay correct with repeated quotes and unicode', () => {
   const b = '😀 Offer $500 for one Reel. Again: $500 for one Reel by May 2.', r = analyze(b)
