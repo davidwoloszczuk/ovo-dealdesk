@@ -1,0 +1,4 @@
+.team.sqlite*
+.env*
+node_modules/
+private/

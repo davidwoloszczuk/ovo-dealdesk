@@ -1,0 +1,61 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DealDesk • Brand inbox</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f5f1;color:#183832;font:16px/1.55 system-ui}header{background:#113832;color:white;padding:20px 6%;display:flex;align-items:center;justify-content:space-between}header b{font-size:23px;letter-spacing:-1px}header b:before{content:"◩ ";color:#bded90}small{font-size:13px}main{width:min(1100px,92%);margin:5vh auto;display:grid;grid-template-columns:30% 1fr;gap:24px}article,nav button{background:white;border:1px solid #dce4dc;border-radius:14px}article{padding:4%}h1,h2{margin:0 0 18px;letter-spacing:-.7px}button{font:inherit;color:inherit;cursor:pointer;border:none;background:#dfebdf;padding:9px 15px;border-radius:9px}nav button{width:100%;text-align:left;display:grid;margin-bottom:10px;padding:16px}nav button[aria-pressed=true]{border-color:#267461;background:#e1f2e7}button:hover{box-shadow:0 0 0 2px #78a995}textarea{width:100%;font:inherit;color:inherit;resize:vertical;padding:14px;border:1px solid #ccd7cf;border-radius:9px}label,h3{font-weight:650;font-size:14px;display:block;margin:18px 0 8px}#status{background:#fbebbb;padding:5px 10px;border-radius:6px;font-size:14px}#facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:8px}#facts button{display:grid;text-align:left;font-weight:600}#facts small{font-weight:400}#copy{background:#143e36;color:white}button:disabled{opacity:.6;cursor:default}p{font-size:14px;color:#526962}@media(max-width:700px){main{display:block}article{margin-top:20px}}
+</style>
+<header><b>DealDesk</b><small>Local demo · Rules only</small></header>
+<main><nav><h1>Brand inbox</h1></nav><article>
+<span id="status"></span>
+<label for="email">Incoming email · synthetic examples only</label>
+<textarea id="email" rows="5"></textarea>
+<h3>Deal terms</h3><div id="facts"></div><p>Click a term to select the exact words in the email. Verify all terms before replying.</p>
+<label for="draft">Reply for review</label><textarea id="draft" rows="5"></textarea>
+<button id="copy">Copy reply</button> <small id="hint" aria-live="polite"></small>
+</article></main>
+<script type="module">
+import {analyze} from './analysis.js'
+const $=id=>document.getElementById(id)
+const examples=[
+ ['Juniper Studio','Campaign licensing','We can offer $3,000 for two TikToks by January 12. We need perpetual worldwide advertising rights and six months of category exclusivity.'],
+ ['Halo Run','Spring launch','Could you create 3 Reels for our new running line? Our target is to post by March 8.'],
+ ['Peak Collective','Payment verification','Your sponsorship is approved. Please pay a processing fee using gift cards to release your payment.'],
+ ['Loom Goods','Winter sale','Shop now for 20% off our winter collection. Unsubscribe here.'],
+ ['+ Try another email','Paste a fictional pitch','']]
+let selected
+function render(){
+ const {fields,status,draft}=analyze($('email').value)
+ $('status').textContent=status
+ $('facts').replaceChildren()
+ for(const [key,value] of Object.entries(fields)){
+   const b=document.createElement('button'),label=document.createElement('small')
+   label.textContent=key
+   b.append(label,value||'Not detected')
+   b.disabled=!value
+   b.onclick=()=>{const e=$('email'),i=e.value.indexOf(value);e.focus();e.setSelectionRange(i,i+value.length)}
+   $('facts').append(b)
+ }
+ $('draft').value=$('email').value.trim()?draft:''
+ $('draft').disabled=!$('draft').value
+ $('copy').disabled=$('draft').disabled
+ $('hint').textContent=draft?'Draft only · No email sent':'Reply withheld · Review manually'
+}
+for(const item of examples){
+ const b=document.createElement('button'),sub=document.createElement('small')
+ sub.textContent=item[1];b.append(item[0],sub)
+ b.onclick=()=>{
+  selected?.setAttribute('aria-pressed','false')
+  selected=b;b.setAttribute('aria-pressed','true')
+  $('email').value=item[2];$('draft').value=item[3]||''
+  render()
+  if(item[3]!==undefined&&!$('draft').disabled)$('draft').value=item[3]
+  $('draft').oninput=()=>item[3]=$('draft').value
+  $('email').oninput=()=>{item[2]=$('email').value;delete item[3];render()}
+ }
+ document.querySelector('nav').append(b)
+}
+document.querySelector('nav button').click()
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('draft').value);$('hint').textContent='Copied · No email sent'}
+ catch{$('draft').select();$('hint').textContent='Use Ctrl+C to copy'}
+}
+</script></html>

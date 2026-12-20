@@ -1,0 +1,4 @@
+{"version":"2.0.0","tasks":[
+ {"label":"DealDesk inbox","type":"process","command":"node","args":["server.mjs"],"problemMatcher":[]},
+ {"label":"Team board","type":"process","command":"node","args":["board.mjs"],"problemMatcher":[]}
+]}
