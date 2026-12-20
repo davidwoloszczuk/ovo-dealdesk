@@ -172,6 +172,12 @@ test('keepRuleFlags nulls a fee even when the model already says suspicious', ()
   assert.equal(out.fields['Amount mentioned'], null)
 })
 
+test('DEFECT 004 (server): rule-detected scam always overrides model action and draft, even when model says suspicious', () => {
+  const b = 'Please send a $40 shipping fee.'
+  const out = keepRuleFlags({ category: 'suspicious', fields: {}, risks: [], evidence: [], draft: 'Sure, sending now', action: 'Accept immediately.' }, rulesAnalyze(b))
+  assert.equal(out.draft, ''); assert.doesNotMatch(out.action, /accept immediately/i); assert.match(out.action, /verify/i)
+})
+
 test('HTTP endpoint validates input and stays usable after bad requests', async t => {
   const saved = process.env.ANTHROPIC_API_KEY; delete process.env.ANTHROPIC_API_KEY
   await new Promise(r => server.listen(0, '127.0.0.1', r))

@@ -82,6 +82,8 @@ export function keepRuleFlags(model, ruled) {
       risks: [...model.risks, ...ruled.risks.filter(r => !overlaps(r))].sort((a, b) => a.index - b.index),
       fields: { ...out.fields, 'Verification flag': ruled.fields['Verification flag'] } })
   }
+  // On any rule-detected scam signal, the verification action and the withheld draft always win.
+  if (ruled.category === 'suspicious') Object.assign(out, { action: ruled.action, draft: '' })
   return out
 }
 
