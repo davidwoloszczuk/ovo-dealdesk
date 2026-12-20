@@ -7,7 +7,9 @@ CREATE TABLE IF NOT EXISTS jobs (
 INSERT OR IGNORE INTO jobs(id,area,dependency) VALUES
  ('ui','index.html',NULL),('logic','analysis.js',NULL),
  ('tests','tests/',NULL),('integration','integration/','logic'),
- ('demo','docs/','integration');`)
+ ('demo','docs/','integration'),
+ ('eval-engine','eval/runner/ + eval/metrics/',NULL),('eval-data','eval/data-tools/',NULL),
+ ('eval-qa','tests/evaluation/',NULL);`)
 const [action='list', actor, id, ...parts] = process.argv.slice(2)
 const note = parts.join(' ').trim()
 const available = "status='ready' AND (dependency IS NULL OR dependency IN (SELECT id FROM jobs WHERE status='done'))"

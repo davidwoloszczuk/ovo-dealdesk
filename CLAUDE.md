@@ -1,5 +1,5 @@
 # Lead instructions
-Use one lead and at most two Claude teammates in this checkout. Run node board.mjs before assigning work. Keep shared files under lead ownership. Preserve analyze(body) returning {status, fields, draft}. Never send mail or use private data. Never fabricate Arena outputs.
+Use one lead and at most three Claude teammates in this checkout (Product Owner Directive 007-A; drop to two if usage limits get tight). Run node board.mjs before assigning work. Keep shared files under lead ownership. Preserve analyze(body) returning {status, fields, draft}. Never send mail or use private data. Never fabricate Arena outputs.
 
 Assign ui to one worker for review flow and accessibility, logic to another for grounded extraction. Lead can take tests. Integration requires approved logic and a Product Owner-approved evaluation plan. Demo requires approved integration.
 

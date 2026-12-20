@@ -4,3 +4,5 @@ node_modules/
 private/
 .usage.json*
 screenshots/
+eval/datasets/
+eval/results/
