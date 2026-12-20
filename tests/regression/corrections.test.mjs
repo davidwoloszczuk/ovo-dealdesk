@@ -6,7 +6,7 @@ import { analyze, quotesExact, types } from './helpers.mjs'
 
 // B1: the UI summary helper lives in index.html; load its source to test the exact implementation.
 const html = fs.readFileSync(new URL('../../index.html', import.meta.url), 'utf8')
-const src = html.match(/function deliverablesSummary[\s\S]*?\n}\n/)
+const src = html.match(/function deliverablesSummary[\s\S]*?\r?\n}\r?\n/) // accepts LF and CRLF checkouts
 const str = v => typeof v === 'string' ? v : ''
 const deliverablesSummary = new Function('str', src[0] + '; return deliverablesSummary')(str)
 const deliv = r => r.evidence.filter(e => e.field === 'Deliverables')

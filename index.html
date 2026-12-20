@@ -160,6 +160,7 @@ ul.list li{margin:var(--s1) 0}
 #s-evidence ul{margin-top:var(--s2)}
 ul.quotes{list-style:none;padding:0;margin:0;display:grid;gap:var(--s1)}
 #risks{max-height:20vh;overflow:auto}
+@media(min-width:701px){#risks{max-height:none;overflow:visible}} /* desktop: show every risk entry without an inner scroll */
 #evidence{max-height:40vh;overflow:auto}
 .quote{display:grid;text-align:left;width:100%;background:var(--sunken);border-color:transparent;font-size:var(--fs-sm);padding:var(--s1) var(--s3)}
 .quote .q{text-decoration:underline dotted;text-underline-offset:3px}

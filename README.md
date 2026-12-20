@@ -33,7 +33,17 @@ AI_BUDGET_USD=0.25
 - `ANTHROPIC_MODEL` defaults to `claude-haiku-4-5`, the model used in development. Supported: `claude-haiku-4-5`, `claude-haiku-5-5`, `claude-sonnet-5-5`, `claude-opus-5-5`. Any other model is refused, because its cost cannot be bounded.
 - `AI_BUDGET_USD` is the total allowed spend. The code never allows more than $5, whatever this says.
 
-Run the automated checks with `node --test` (316 tests, all passing; they never make paid calls). A scripted browser check suite (69 of 69 checks, with mocked responses) was used during development.
+Run the automated checks with `node --test` (316 tests, all passing; they never make paid calls).
+
+On a fresh clone, `eval/datasets/synth-v1/` is not present because generated datasets are git-ignored. `node --test` then runs 303 tests, all passing, and skips the 13 dataset QA checks in `tests/synth/dataset.test.mjs`, which need the generated data. To run all 316 tests, regenerate the dataset first (free, offline, deterministic):
+
+```
+node eval/synth/generate.mjs --seed 1 --out eval/datasets/synth-v1
+node eval/data-tools/cli.mjs split eval/datasets/synth-v1 --seed 1 --dev 149 --val 51 --test 100
+node --test
+```
+
+On Windows, Git may convert line endings to CRLF on checkout (`core.autocrlf=true`). The tests pass with either LF or CRLF files. A scripted browser check suite (69 of 69 checks, with mocked responses) was used during development.
 
 To try it, open the sample inbox: Juniper Studio (perpetual rights and exclusivity), Peak Collective (suspected scam, reply withheld), Brightside Media (an instruction aimed at an AI assistant) and Halo Run (missing budget). Click an extracted value to highlight its quote in the email. Use **+ Try another email** to paste your own text. Use synthetic examples only: data lives in the browser tab.
 
