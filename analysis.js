@@ -40,6 +40,13 @@ RX.outRight = new RegExp(`^\\s*(?:\\w+\\s+){0,2}?${OUTK}\\s+(?:fees?|costs?|char
 RX.condLeft = /\b(?:plus|up to|if|bonus|commission|performance|incentive)\b[^$€£]{0,40}$/i
 RX.condRight = /^\s*(?:\w+\s+){0,2}(?:bonus|commission|incentive)\b/i
 const COMMITS = /\b(?:we|i)\s+(?:gladly\s+|hereby\s+|also\s+)?(?:accept|agree|confirm|will do|can do|are happy to proceed|am happy to proceed)\b|\b(?:we|i)'ll\s+(?:do|take|sign)\b|\b(?:accepted|agreed|signed|happy to proceed|count me in|let's proceed|go ahead)\b|\bagree\b|\bit'?s a deal\b|\b(?:we|you) have a deal\b|\bdeal[.!]/i
+const DRAFT_TERMS = /perpetual(?:ly)?|in perpetuity|exclusiv\w*|paid usage|paid media|whitelisting|licen[sc]\w+|worldwide|global rights|\b\d+\s*(?:months?|years?|weeks?|days?)\b|\b(?:one|two|three|six|twelve)[\s-](?:months?|years?)\b/gi
+// True when a draft commits the creator (accepts/agrees/signs) or uses a rights/duration term the email never states.
+export function hasUnsupportedCommitment(draft, body) {
+  if (typeof draft !== 'string' || !draft) return false
+  const lower = String(body ?? '').toLowerCase()
+  return COMMITS.test(draft) || [...draft.matchAll(DRAFT_TERMS)].some(m => !lower.includes(m[0].toLowerCase()))
+}
 const BAD_ACTION = /\b(?:accept|agree|pay|send (?:the |your )?(?:money|fee|payment|funds)|transfer|wire|share (?:your )?(?:password|credentials|login|code))/i
 const PAYS_CLAUSE = new RegExp(`\\b(?:asked|required|need|needed|have|expected|must)\\s+to\\s+(?:pay|send|transfer|deposit|wire)\\b|\\byou\\s+(?:\\w+\\s+){0,3}(?:pay|send|transfer|deposit|wire)\\b|\\b(?:please|kindly)\\s+(?:pay|transfer|deposit|wire)\\b|\\b(?:pay|send|transfer|wire)\\s+(?:us|me)\\b|\\bpay\\s+(?:a|the)\\s+(?:\\w+\\s+){0,2}fees?\\b|\\b${OUTK}\\s+fees?\\b[^$€£\\d]{0,12}$|\\bupfront\\b[^$€£\\d]{0,12}$`, 'i')
 
@@ -229,10 +236,7 @@ export function validateModelResult(raw, body) {
     const mk = body.trim() ? analyze(body) : null
     let draft = typeof o.draft === 'string' ? o.draft : ''
     const inv = [RX.amount, RX.deadline].some(re => [...draft.matchAll(re)].some(m => !body.includes(m[0])))
-    const TERMS = /perpetual(?:ly)?|in perpetuity|exclusiv\w*|paid usage|paid media|whitelisting|licen[sc]\w+|worldwide|global rights|\b\d+\s*(?:months?|years?|weeks?|days?)\b|\b(?:one|two|three|six|twelve)[\s-](?:months?|years?)\b/gi
-    const lower = body.toLowerCase()
-    const unsupported = [...draft.matchAll(TERMS)].some(m => !lower.includes(m[0].toLowerCase()))
-    if (inv || COMMITS.test(draft) || unsupported) draft = mk ? mk.draft : ''
+    if (inv || hasUnsupportedCommitment(draft, body)) draft = mk ? mk.draft : ''
     const withheld = category === 'suspicious' || category === 'promotion' || !body.trim()
     return { status: STATUS[category], fields,
       draft: !withheld ? draft : '', category,
