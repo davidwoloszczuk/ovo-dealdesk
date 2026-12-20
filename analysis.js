@@ -142,7 +142,7 @@ export function analyze(body) {
     const fields = { 'Amount mentioned': first(amounts), Deliverables: first(work), Timing: first(deadline),
       'Rights or restrictions': first(rights), 'Verification flag': flagged[0]?.quote ?? null }
     const r = result(category, body, fields, risks, evidence, missing)
-    if (['opportunity', 'incomplete', 'review-terms'].includes(category)) r.draft = makeDraft(amounts, work, risks, missing)
+    if (['opportunity', 'incomplete', 'review-terms'].includes(category)) r.draft = makeDraft(amounts, work, risks, missing, body)
     return r
   } catch {
     return result('unclear', '', {}, [], [], MISSING_KEYS.slice())
@@ -154,23 +154,39 @@ function result(category, body, fields, risks, evidence, missing) {
     draft: '', category, action: defaultAction(category, risks, missing), missing, risks, evidence, source: 'rules' }
 }
 
-// Draft only asks about missing items and quotes extracted terms verbatim. Never promises acceptance.
-function makeDraft(amounts, work, risks, missing) {
-  const rights = risks.filter(r => RIGHTS.has(r.type))
-  const names = { budget: 'the available budget', deliverables: 'the deliverables',
-    deadline: 'the target posting date' }
-  const ask = missing.filter(k => names[k]).map(k => names[k])
-  const parts = ['Thanks for reaching out.']
-  if (work.length) parts.push(`I’d like to understand more about ${list([...new Set(work.map(w => w.quote))])}.`)
+// Deterministic reply draft: asks only about what the email leaves open, names only detected terms, never commits.
+const DURATION = /\b(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|twelve)[\s-](?:months?|years?|weeks?|days?)\b|\b(?:monthly|annual(?:ly)?|yearly|lifetime)\b/i
+function rightsPhrase(type, body, quote, index) {
+  const near = body.slice(Math.max(0, index - 60), index + quote.length + 60)
+  if (type === 'perpetual-rights')
+    return { phrase: /perpetual/i.test(body) ? 'perpetual usage rights' : 'usage rights in perpetuity', short: 'the usage rights', dur: false }
+  if (type === 'paid-usage')
+    return { phrase: 'paid advertising usage rights', short: 'the advertising usage rights', dur: !DURATION.test(near) }
+  const noun = /exclusivity/i.test(body) ? 'exclusivity' : null
+  const phrase = noun ? (/categor/i.test(near) ? 'category exclusivity' : 'exclusivity') : 'an exclusive arrangement'
+  return { phrase, short: noun ? 'the exclusivity' : 'the exclusive arrangement', dur: !DURATION.test(near) }
+}
+
+function makeDraft(amounts, work, risks, missing, body = '') {
+  const seen = new Set(), terms = []
+  for (const r of risks) if (RIGHTS.has(r.type) && !seen.has(r.type)) { seen.add(r.type); terms.push(rightsPhrase(r.type, body, r.quote, r.index)) }
+  const asks = { budget: 'the proposed budget', deliverables: 'the deliverables you have in mind',
+    deadline: 'the target posting date', 'usage rights': 'the usage rights you have in mind' }
+  const share = missing.filter(k => asks[k] && !(k === 'usage rights' && terms.length)).map(k => asks[k])
+  const parts = ['Thanks for reaching out!']
   if (risks.some(r => r.type === 'conflicting-amounts'))
-    parts.push(`Your message mentions ${list([...new Set(amounts.map(a => a.quote))])}; could you confirm which amount applies?`)
-  if (ask.length) parts.push(`Could you confirm ${list(ask)}?`)
-  if (rights.length) {
-    const q = [...new Set(rights.map(r => r.quote))], many = q.length > 1
-    parts.push(`Before any agreement, could you clarify ${list(q)}, including ${many ? 'their' : 'its'} duration and whether ${many ? 'they are' : 'it is'} priced separately?`)
+    parts.push(`I see both ${list([...new Set(amounts.map(a => a.quote))])} mentioned; which amount applies to this collaboration?`)
+  const clauses = []
+  if (share.length) clauses.push(`share ${list(share)}`)
+  if (terms.length) {
+    const many = terms.length > 1
+    let c = `confirm whether ${missing.includes('budget') ? 'the fee' : 'the proposed budget'} includes ${list(terms.map(t => t.phrase))}, or whether ${many ? 'those are' : 'that is'} priced separately`
+    const dur = terms.filter(t => t.dur)
+    if (dur.length) c += `, and how long ${list(dur.map(t => t.short))} would apply`
+    clauses.push(c)
   }
-  else if (missing.includes('usage rights')) parts.push('What usage rights would you need?')
-  if (!ask.length && !rights.length && !missing.includes('usage rights')) parts.push('Could you share the creative brief?')
+  if (clauses.length) parts.push(`Could you ${clauses.join(', and ')}?`)
+  else if (!parts.some(p => p.endsWith('?'))) parts.push('Could you share the creative brief so I can review the details?')
   return parts.join(' ')
 }
 

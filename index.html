@@ -21,7 +21,7 @@
  --neutral-bg:#e8ebea;--neutral-ink:#2f3d38;--neutral-line:#8a9791;
  --focus:#0b57d0;
  --shadow:0 1px 2px rgba(15,48,41,.08);
- --hit:36px;
+ --hit:36px;--primary:#1d5c4d;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
@@ -53,13 +53,15 @@ aside{padding:var(--s3);position:sticky;top:var(--s4);max-height:calc(100vh - 32
 #inbox-h{margin-bottom:var(--s2)}
 #search{width:100%;min-height:var(--hit);padding:var(--s1) var(--s3);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:#fff;margin-bottom:var(--s2)}
 #filters{display:flex;flex-wrap:wrap;gap:var(--s1);margin-bottom:var(--s2)}
-#filters button{flex:none;white-space:nowrap;min-height:32px;padding:0 var(--s2);font-size:var(--fs-xs);background:var(--surface)}
+#filters button{flex:1 1 calc(50% - 4px);display:flex;justify-content:space-between;align-items:center;text-align:left}
+#filters button{flex:1 1 calc(50% - 4px);white-space:nowrap;min-height:32px;padding:0 var(--s2);font-size:var(--fs-xs);background:var(--surface)}
 #filters button[data-zero=true]:not([aria-pressed=true]){color:var(--muted);background:var(--sunken);border-color:var(--line)}
 #filters button[aria-pressed=true]{background:var(--forest-900);color:#fff;border-color:var(--forest-900)}
 #filters b{margin-left:var(--s1);font-variant-numeric:tabular-nums}
 #inbox{display:grid;gap:var(--s1)}
-#inbox button{width:100%;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 var(--s3);padding:6px var(--s3);background:var(--surface);border-color:var(--line);align-items:start}
-#inbox button[aria-pressed=true]{border-color:var(--forest-600);background:var(--forest-100);box-shadow:inset 3px 0 0 var(--forest-600)}
+#inbox button{width:100%;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr);gap:0 var(--s3);padding:6px var(--s3);background:transparent;border-color:transparent;align-items:start}
+#inbox button:hover:not(:disabled){background:var(--forest-050);border-color:transparent}
+#inbox button[aria-pressed=true]{border-color:transparent;background:var(--forest-100);box-shadow:inset 3px 0 0 var(--forest-600)}
 .av{grid-row:1/4;width:32px;height:32px;border-radius:var(--r-sm);background:var(--forest-700);color:#fff;font-size:var(--fs-xs);font-weight:700;display:grid;place-items:center;letter-spacing:.3px}
 .av.cust{background:var(--neutral-bg);color:var(--neutral-ink)}
 #inbox .r1{display:flex;gap:var(--s2);align-items:center}
@@ -74,23 +76,26 @@ aside{padding:var(--s3);position:sticky;top:var(--s4);max-height:calc(100vh - 32
 .dot.red{background:var(--danger-line)}.dot.amber{background:var(--warn-line)}
 #inbox-empty{font-size:var(--fs-sm);color:var(--muted);padding:var(--s2)}
 .tag{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;color:var(--warn-ink);background:var(--warn-bg);border:1px solid var(--warn-line);border-radius:var(--r-sm);padding:0 var(--s1)}
-.badge{display:inline-block;padding:0 var(--s2);border-radius:var(--r-sm);font-weight:650;font-size:var(--fs-xs);line-height:20px;border:1px solid}
+.badge{display:inline-block;padding:0 var(--s2);border-radius:var(--r-sm);font-weight:650;font-size:var(--fs-xs);line-height:20px;border:0}
 #status{font-size:var(--fs-md);font-weight:700;line-height:26px;padding:0 var(--s3)}
-.cat-suspicious{background:var(--danger-bg);color:var(--danger-ink);border-color:var(--danger-line)}
-.cat-review-terms,.cat-incomplete{background:var(--warn-bg);color:var(--warn-ink);border-color:var(--warn-line)}
-.cat-opportunity{background:var(--ok-bg);color:var(--ok-ink);border-color:var(--ok-line)}
-.cat-promotion,.cat-unclear{background:var(--neutral-bg);color:var(--neutral-ink);border-color:var(--neutral-line)}
+.cat-suspicious{background:#f9d4cf;color:var(--danger-ink)}
+.cat-review-terms,.cat-incomplete{background:#fbe6a8;color:var(--warn-ink)}
+.cat-opportunity{background:#cdeed5;color:var(--ok-ink)}
+.cat-promotion,.cat-unclear{background:#dde2e0;color:var(--neutral-ink)}
 
 /* Review */
 #review{padding:var(--s3) var(--s5) var(--s4);display:flex;flex-direction:column;gap:var(--s2)}
 #review>*{margin:0}
 #review-head{order:10}
 #back{display:none;margin-bottom:var(--s1)}
-h1{font-size:var(--fs-2xl);line-height:1.2;letter-spacing:-.4px}
+h1{font-size:26px;line-height:1.15;letter-spacing:-.5px;font-weight:750}
 #review-head .sub{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center;color:var(--muted);font-size:var(--fs-sm);margin-top:var(--s1)}
 .toprow{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;margin-top:var(--s2);min-height:var(--hit)}
 .aiinfo{display:inline-flex;flex-wrap:wrap;gap:var(--s1) var(--s3);align-items:center;min-width:0}
-#ai{margin-left:auto;background:var(--surface);border-color:var(--line-strong);font-size:var(--fs-sm)}
+.primary{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:650;display:inline-flex;align-items:center;gap:var(--s2);padding:var(--s1) var(--s4)}
+.primary:hover:not(:disabled){background:var(--forest-900);border-color:var(--forest-900)}
+.primary svg{flex:none}
+#ai{margin-left:auto;min-width:158px;justify-content:center}
 .src{font-size:var(--fs-sm);color:var(--muted);white-space:nowrap}
 #ai-state{font-size:var(--fs-sm);color:var(--muted)}
 #ai-state:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;background:var(--neutral-line)}
@@ -106,23 +111,24 @@ h1{font-size:var(--fs-2xl);line-height:1.2;letter-spacing:-.4px}
 #s-action h3{margin-bottom:var(--s1)}
 h3{font-size:var(--fs-md);margin:0 0 var(--s2)}
 #s-action h3,.eyebrow-h{font-size:var(--fs-xs);font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
-.action{background:var(--forest-050);border:1px solid var(--line);border-left:3px solid var(--forest-600);padding:var(--s2) var(--s3);border-radius:var(--r-sm);font-weight:550}
+.action{background:var(--forest-050);border:0;border-left:3px solid var(--forest-600);padding:var(--s2) var(--s3);border-radius:var(--r-sm);font-weight:550}
 #s-facts{order:40}
 #facts{display:flex;flex-wrap:wrap;gap:var(--s2);align-items:center}
-#facts button,#facts .nocomp{text-align:left;background:var(--sunken);border-color:var(--line);font-size:var(--fs-sm)}
+#facts button,#facts .nocomp{text-align:left;background:var(--sunken);border-color:transparent;font-size:var(--fs-sm)}
+#facts button:hover:not(:disabled){background:var(--forest-100);border-color:transparent}
 #facts .chip{padding:var(--s1) var(--s3);display:inline-flex;gap:var(--s2);align-items:baseline}
 #facts .chip .k{font-weight:700;color:var(--muted)}
-#facts .comp{display:grid;padding:var(--s2) var(--s4);min-width:200px;background:var(--forest-050);border-color:var(--forest-600)}
+#facts .comp{display:grid;padding:var(--s2) var(--s4);min-width:200px;background:var(--forest-100);border-color:transparent}
 #facts .comp small{font-size:var(--fs-xs);font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px}
-#facts .comp.claimed{background:var(--sunken);border-color:var(--line)}
+#facts .comp.claimed{background:var(--sunken)}
 #facts .comp.claimed strong{color:var(--muted);font-weight:500}
-#facts .comp.conflict{background:var(--warn-bg);border-color:var(--warn-line)}
+#facts .comp.conflict{background:var(--warn-bg)}
 #facts .comp.conflict small,#facts .comp.conflict strong{color:var(--warn-ink)}
 #facts .comp strong{font-size:var(--fs-money);line-height:1.2;letter-spacing:-.5px;color:var(--forest-900);font-variant-numeric:tabular-nums}
-#facts .nocomp{padding:var(--s2) var(--s4);border-style:dashed;color:var(--muted)}
+#facts .nocomp{padding:var(--s2) var(--s4);color:var(--muted)}
 #s-facts .muted{margin-top:var(--s1)}
-#s-risks{order:50;border:1px solid var(--warn-line);border-left:3px solid var(--warn-line);background:var(--warn-bg);border-radius:var(--r-sm);padding:var(--s3)}
-.susp #s-risks{border-color:var(--danger-soft);border-left-color:var(--danger-line);background:var(--danger-bg)}
+#s-risks{order:50;border:0;border-left:3px solid var(--warn-line);background:var(--warn-bg);border-radius:var(--r-sm);padding:var(--s3)}
+.susp #s-risks{border-left-color:var(--danger-line);background:var(--danger-bg)}
 #s-risks .protect{margin-top:var(--s2);font-weight:650;color:var(--danger-ink)}
 .susp #s-action{display:none}
 .susp #s-risks{order:15}
@@ -132,7 +138,7 @@ h3{font-size:var(--fs-md);margin:0 0 var(--s2)}
 #work{order:60;overflow-anchor:auto;display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s3) var(--s4);align-items:start}
 @media(min-width:1000px){#work{grid-template-columns:minmax(0,2fr) minmax(0,3fr)}}
 #col-l,#col-r{display:grid;gap:var(--s3);min-width:0;align-content:start}
-label{font-weight:650;font-size:var(--fs-sm);display:block;margin-bottom:var(--s1)}
+label{font-weight:700;font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.6px;color:var(--muted);display:block;margin-bottom:var(--s1)}
 textarea{width:100%;font:inherit;color:inherit;resize:vertical;padding:var(--s2) var(--s3);border:1px solid var(--line-strong);border-radius:var(--r-sm);background:#fff;display:block;max-width:100%}
 #email{min-height:64px;max-height:50vh}
 #draft{min-height:96px;max-height:60vh}
@@ -140,14 +146,12 @@ textarea:disabled{background:var(--sunken)}
 #s-missing h3{font-size:var(--fs-xs);text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
 ul.list{margin:0;padding-left:var(--s5)}
 ul.list li{margin:var(--s1) 0}
-#s-withheld{display:flex;gap:var(--s3);align-items:flex-start;background:var(--danger-bg);border:1px solid var(--danger-line);border-radius:var(--r-sm);padding:var(--s4)}
+#s-withheld{display:flex;gap:var(--s3);align-items:flex-start;background:var(--danger-bg);border:0;border-left:3px solid var(--danger-line);border-radius:var(--r-sm);padding:var(--s4)}
 #s-withheld svg{flex:none;width:24px;height:24px;color:var(--danger-ink)}
 #s-withheld b{display:block;font-size:var(--fs-lg);margin-bottom:var(--s1);color:var(--danger-ink)}
 #s-withheld span{color:var(--danger-ink)}
 .row{display:flex;flex-wrap:wrap;gap:var(--s2) var(--s3);align-items:center;margin-top:var(--s2)}
-#copy{background:var(--forest-900);color:#fff;border-color:var(--forest-900);font-weight:650;padding:var(--s1) var(--s4)}
-#copy:hover:not(:disabled){background:var(--forest-700)}
-#copy:disabled{background:var(--forest-900)}
+#copy:disabled{background:var(--primary)}
 .only{font-weight:650;font-size:var(--fs-xs);color:var(--forest-900)}
 #hint{min-height:20px;margin-top:var(--s1)}
 .muted{font-size:var(--fs-sm);color:var(--muted)}
@@ -155,14 +159,21 @@ ul.list li{margin:var(--s1) 0}
 #s-evidence summary{cursor:pointer;font-weight:650;font-size:var(--fs-sm);min-height:var(--hit);display:flex;align-items:center}
 #s-evidence ul{margin-top:var(--s2)}
 ul.quotes{list-style:none;padding:0;margin:0;display:grid;gap:var(--s1)}
-#risks{max-height:30vh;overflow:auto}
+#risks{max-height:20vh;overflow:auto}
 #evidence{max-height:40vh;overflow:auto}
-.quote{display:grid;text-align:left;width:100%;background:var(--sunken);border-color:var(--line);font-size:var(--fs-sm);padding:var(--s1) var(--s3)}
+.quote{display:grid;text-align:left;width:100%;background:var(--sunken);border-color:transparent;font-size:var(--fs-sm);padding:var(--s1) var(--s3)}
+.quote .q{text-decoration:underline dotted;text-underline-offset:3px}
+.quote:hover:not(:disabled) .q{text-decoration:underline solid}
+.quote:hover:not(:disabled){background:var(--forest-100);border-color:transparent}
+.quote:disabled .q{text-decoration:none}
+.quote .q:after{content:" ↗";color:var(--muted);text-decoration:none;display:inline-block}
 .quote small{color:var(--muted);font-weight:650;font-size:var(--fs-xs)}
-.risk .quote{background:transparent;border:0;border-bottom:1px solid var(--warn-line);border-radius:0;padding:var(--s1) 0}
-.risk li:last-child .quote{border-bottom:0}
+.risk .quote{min-height:28px;display:flex;flex-wrap:wrap;gap:0 var(--s2);align-items:baseline;background:transparent;border:0;border-radius:0;padding:var(--s1) 0}
+.risk .quote:hover:not(:disabled){background:transparent}
+.risk li+li{margin-top:var(--s2)}
+.help{font-size:var(--fs-sm);color:var(--ink);margin:0;max-width:75ch}
 .risk .quote small{color:var(--warn-ink)}
-.susp .risk .quote{border-bottom-color:var(--danger-soft)}
+
 .susp .risk .quote small{color:var(--danger-ink)}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 
@@ -198,7 +209,7 @@ ul.quotes{list-style:none;padding:0;margin:0;display:grid;gap:var(--s1)}
  <button id="back" type="button"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3L5 8l5 5"/></svg>Back to inbox</button>
  <h1 id="review-h" tabindex="-1"></h1>
  <div class="sub"><span id="subject"></span><span id="edited" class="tag" hidden>Edited</span></div>
- <div class="toprow"><span id="status" class="badge"></span><span class="aiinfo"><span id="method" class="src">Local analysis</span><span id="ai-state" data-s="pending">Checking…</span><span id="loading" class="sr" hidden>AI processing…</span></span><button id="ai" type="button">Analyze with AI</button></div>
+ <div class="toprow"><span id="status" class="badge"></span><span class="aiinfo"><span id="method" class="src">Local analysis</span><span id="ai-state" data-s="pending">Checking…</span><span id="loading" class="sr" hidden>AI processing…</span></span><button id="ai" type="button" class="primary"><svg viewBox="0 0 16 16" width="16" height="16" fill="currentColor" aria-hidden="true"><path d="M7 1.5l1.3 3.7 3.7 1.3-3.7 1.3L7 11.5 5.7 7.8 2 6.5l3.7-1.3z"/><path d="M12.5 9.5l.7 1.8 1.8.7-1.8.7-.7 1.8-.7-1.8-1.8-.7 1.8-.7z"/></svg><span id="ai-label">Analyze with AI</span></button></div>
 </div>
 <div id="notice" hidden></div><div id="error" role="alert" hidden></div>
 
@@ -214,15 +225,15 @@ ul.quotes{list-style:none;padding:0;margin:0;display:grid;gap:var(--s1)}
 <div id="work">
  <div id="col-l">
   <div id="s-email"><label for="email">Incoming email (untrusted text)</label>
-  <textarea id="email" rows="5"></textarea></div>
+  <textarea id="email" rows="4"></textarea></div>
   <div id="s-missing"><h3>Missing information</h3>
   <ul id="missing" class="list"></ul></div>
  </div>
  <div id="col-r">
   <div id="s-withheld" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v5M12 16.5v.01"/></svg><div><b>Reply withheld</b><span id="withheld-why"></span></div></div>
   <div id="s-draft"><label for="draft">Reply for review (editable)</label>
-  <textarea id="draft" rows="5"></textarea>
-  <div class="row"><button id="copy" type="button">Copy reply</button> <span class="only">Draft only · Nothing is sent</span></div>
+  <textarea id="draft" rows="4"></textarea>
+  <div class="row"><button id="copy" type="button" class="primary"><svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="5.5" y="5.5" width="8" height="8" rx="1.5"/><path d="M10.5 3.5v-.5a1 1 0 00-1-1h-6a1 1 0 00-1 1v6a1 1 0 001 1h.5"/></svg>Copy reply</button> <span class="only">Draft only · Nothing is sent</span></div>
   <p id="hint" class="muted"></p></div>
  </div>
 </div>
@@ -258,6 +269,7 @@ const filterOf=c=>c==='opportunity'?'opportunity':c==='suspicious'?'suspicious':
 
 // Display-only: swap known internal risk ids anywhere in the action text for readable names.
 const friendly=t=>t.replace(/\b(perpetual-rights|payment-request|off-platform-payment|embedded-instructions|credential-request|conflicting-amounts|paid-usage|exclusivity)\b/g,id=>LABELS[id].charAt(0).toLowerCase()+LABELS[id].slice(1))
+const RISK_HELP={'perpetual-rights':'The brand could keep using your content indefinitely. Ask whether this is limited in time or channels and priced separately.','exclusivity':'You may be unable to work with competing brands during this period. Confirm the categories covered and whether it is paid separately.','paid-usage':'Your content may be used in paid ads. Confirm the channels, duration and whether ad usage is included in the fee.','conflicting-amounts':'The email mentions more than one amount. Confirm which figure applies before replying.'}
 const arr=v=>Array.isArray(v)?v:[]
 const str=v=>typeof v==='string'?v:''
 function safeAnalyze(body){
@@ -279,7 +291,8 @@ function quoteButton(lab,quote,index){
  const li=document.createElement('li'),b=document.createElement('button'),s=document.createElement('small')
  b.type='button';b.className='quote'
  s.textContent=lab
- b.append(s,document.createTextNode('“'+quote+'”'))
+ const q=document.createElement('span');q.className='q';q.textContent='“'+quote+'”'
+ b.append(s,q)
  b.disabled=pos($('email').value,quote,index)<0
  b.onclick=()=>highlight(quote,index)
  li.append(b);return li
@@ -307,6 +320,7 @@ function showNotice(t){override=t||'';const v=override||baseNotice();$('notice')
 function updateUi(){
  const k=aiKind()
  $('method').textContent=busy?'AI processing…':showingAi?'AI analysis':k==='budget'?'Budget unavailable':k?'AI unavailable':'Local analysis'
+ $('ai-label').textContent=busy?'Analyzing…':'Analyze with AI';$('ai').setAttribute('aria-busy',String(busy))
  $('ai').disabled=busy||!!k||statusInfo.ai==='pending'||!$('email').value.trim()
  const st=STATE_TEXT[statusInfo.ai]?statusInfo.ai:'unavailable'
  $('ai-state').dataset.s=st;$('ai-state').textContent=STATE_TEXT[st];$('ai-state').title=STATE_TITLE[st]
@@ -445,7 +459,10 @@ function render(r,{keepDraft}={}){
  // Repeated identical quotes of the same risk collapse into one row with a count, so long emails stay compact.
  const groups=new Map()
  for(const x of risks){const g=(str(x.type)||'risk')+'\u0000'+x.quote;const e=groups.get(g);if(e)e.n++;else groups.set(g,{x,n:1})}
- fillList($('risks'),[...groups.values()],({x,n})=>quoteButton(label(str(x.type)||'risk')+(n>1?' ×'+n:''),x.quote,x.index))
+ fillList($('risks'),[...groups.values()],({x,n})=>{
+  const li=quoteButton(label(str(x.type)||'risk')+(n>1?' ×'+n:''),x.quote,x.index),h=RISK_HELP[x.type]
+  if(h){const p=document.createElement('p');p.className='help';p.textContent=h;li.append(p)}
+  return li})
 
  const evs=ev.filter(x=>x&&str(x.quote))
  $('s-evidence').hidden=!evs.length
