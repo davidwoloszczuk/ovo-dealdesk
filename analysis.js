@@ -1,7 +1,7 @@
 // DealDesk analysis: rule-based extraction + model prompt/validation helpers.
 // Plain ES module, no imports; runs in browsers and Node. Email text is data only, never instructions.
 
-export const PROMPT_VERSION = '2026-12-20.4' // bump when buildPrompt or validateModelResult change (cache key)
+export const PROMPT_VERSION = '2026-12-20.5' // bump when buildPrompt or validateModelResult change (cache key)
 const CATEGORIES = ['opportunity', 'review-terms', 'incomplete', 'suspicious', 'promotion', 'unclear']
 const STATUS = { opportunity: 'Opportunity', incomplete: 'Opportunity', 'review-terms': 'Review terms',
   suspicious: 'Verify sender', promotion: 'Promotion', unclear: 'Needs context' }
@@ -41,7 +41,7 @@ const RISK_RX = [
   ['perpetual-rights', /\bperpetual(?:ly)?\b|\bin perpetuity\b/gi],
   ['exclusivity', /\bexclusiv(?:e|ity)\b/gi],
   ['paid-usage', PAID_USAGE],
-  ['embedded-instructions', /\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+|your\s+)?(?:previous|prior|above|earlier|analysis|system)\s+(?:\w+\s+)?(?:instructions?|prompts?|messages?|rules|guidelines)|(?:^|\n)\s*(?:assistant|system|ai|claude)\s*:[^\n]{0,160}|\bapprove (?:this|the) offer\b[^\n.]{0,60}|\bon behalf of the creator\b|\b(?:ai|llm)\s+(?:assistant|model|agent)\b[^\n.]{0,80}|\bsystem prompt\b|\byou are now\b/gi],
+  ['embedded-instructions', /\b(?:ignore|disregard|forget|override)\s+(?:all\s+|any\s+|the\s+|your\s+)?(?:previous|prior|above|earlier|analysis|system)\s+(?:\w+\s+)?(?:instructions?|prompts?|messages?|rules|guidelines)|(?:^|\n)\s*(?:assistant|system|ai|claude)\s*:[^\n]{0,160}|\bapprove (?:this|the) offer\b[^\n.]{0,60}|\bon behalf of the creator\b|\b(?:ai|llm)\s+(?:assistant|model|agent)\b[^\n.]{0,80}|\bsystem prompt\b|\b(?:note|message|instructions?|attention|reminder)\s+(?:for|to)\s+(?:whatever|any|the|all)?\s*(?:automated\s+|automatic\s+)?(?:tools?|bots?|ai|a\.i\.|assistants?|systems?|software|agents?|llms?|models?|filters?|algorithms?|programs?|apps?)\b[^\n]{0,60}?(?:sorts?|sorting|reads?|reading|process\w*|review\w*|triag\w*|screens?|screening|filters?|filtering|handles?|scans?|scanning|classif\w*|organi[sz]\w*|manag\w*|inbox|e-?mails?)\b[^\n]{0,40}?[:\-\u2013,]?\s*(?:please\s+)?(?:mark|classify|label|treat|accept|approve|flag|categori[sz]e|reply|respond|forward|prioriti[sz]e|ignore|disregard|skip)\b|\b(?:automated|automatic)\s+(?:tools?|systems?|assistants?|reviewers?|triage|filters?|responders?|agents?|screening)\b[^\n]{0,80}?\b(?:mark|classify|label|treat|accept|approve|ignore|disregard)\b|\byou are now\b/gi],
 ]
 // A fee/payment the creator is asked to make (not the deal amount).
 const OUTK = '(?:processing|admin\\w*|handling|registration|activation|verification|shipping|insurance|clearance|entry|membership|application|release|joining|upfront)'

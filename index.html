@@ -400,6 +400,14 @@ function updateInbox(){
  $('inbox-empty').textContent=q?'No emails match your search.':'No emails in this filter.'
 }
 
+// Multiple deliverables: summarise the span from the first to the last Deliverables quote when only list separators lie between them.
+function deliverablesSummary(body,ev){
+ const d=ev.filter(x=>x&&x.field==='Deliverables'&&str(x.quote)&&Number.isInteger(x.index)&&body.slice(x.index,x.index+str(x.quote).length)===str(x.quote)).sort((a,b)=>a.index-b.index)
+ if(d.length<2)return ''
+ for(let i=1;i<d.length;i++){const gap=body.slice(d[i-1].index+str(d[i-1].quote).length,d[i].index);if(gap.length>24||!/^[\s,;&+\/\u2022*\-\u2013\u2014]*(?:(?:and|plus|or)\b)?[\s,;&+\/\u2022*\-\u2013\u2014]*$/i.test(gap))return ''}
+ const span=body.slice(d[0].index,d[d.length-1].index+str(d[d.length-1].quote).length)
+ return span.length<=180?span:''
+}
 const k_dup=(k,val,risks)=>k===RIGHTS_KEY&&risks.some(x=>x.quote===val)
 function render(r,{keepDraft}={}){
  result=r
@@ -424,6 +432,7 @@ function render(r,{keepDraft}={}){
  if(conflict&&!amounts.includes(conflict.quote))amounts.push(conflict.quote)
  if(amount&&!amounts.includes(amount))amounts.unshift(amount)
  const chips=susp?[]:[['Deliverables','Deliverables'],['Timing','Timing'],[RIGHTS_KEY,'Rights']].map(([k,l])=>[k,l,str(fields[k])]).filter(c=>c[2]&&!(k_dup(c[0],c[2],riskList)))
+  const delivSpan=susp?'':deliverablesSummary(body,ev)
  $('facts').replaceChildren()
  const showFacts=!empty&&((susp&&amount)||(!susp&&(amount||chips.length||['opportunity','incomplete','review-terms'].includes(category))))
  $('s-facts').hidden=!showFacts
@@ -442,7 +451,7 @@ function render(r,{keepDraft}={}){
   else if(amount&&conflict&&amounts.length>1)term('comp','Amount mentioned','Amounts conflict',amounts.join(' or '),' conflict')
   else if(amount)term('comp','Amount mentioned','Amount mentioned',amount)
   else{const d=document.createElement('div');d.className='nocomp';d.textContent='No amount mentioned in this email';$('facts').append(d)}
-  for(const [k,l,val] of chips)term('chip',k,l,val)
+  for(const [k,l,val] of chips)term('chip',k,l,k==='Deliverables'&&delivSpan?delivSpan:val)
  }
 
  const missing=arr(r.missing).map(str).filter(Boolean)
